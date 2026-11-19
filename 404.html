@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Page Not Found | T. Okhiria</title>
+  <meta name="description" content="The requested page could not be found. Return to Temperate Okhiria's WordPress development portfolio, projects, or contact page.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f172a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='26' fill='%23ffffff'%3ETO%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <script>try{if(localStorage.getItem('theme')==='dark')document.body.classList.add('dark-mode');}catch(e){}</script>
+  <a href="#main-content" class="skip-link" data-i18n="skip_link">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- ====== TOP BAR ====== -->
+  <header class="site-header" id="mainNav">
+    <div class="nav-inner">
+      <a href="/index.html" class="nav-logo">T. Okhiria</a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/index.html" class="nav-btn" data-i18n="nav_home">Home</a>
+        <a href="/projects.html" class="nav-btn" data-i18n="nav_projects">Projects</a>
+        <a href="/index.html#services" class="nav-btn" data-i18n="nav_services">Services</a>
+        <a href="/contact.html" class="nav-btn" data-i18n="nav_contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-toggle" id="langToggle" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true" lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false" lang="fr">FR</button>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle color theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+        <a href="/contact.html" class="nav-cta" data-i18n="nav_cta">Start a Project</a>
+      </div>
+
+      <button class="nav-hamburger" id="hamburger" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ====== MOBILE DRAWER & BACKDROP ====== -->
+  <div class="mobile-nav-backdrop" id="mobileNavBackdrop" aria-hidden="true"></div>
+  <div class="mobile-nav" id="mobileNav" role="navigation" aria-label="Mobile navigation">
+    <a href="/index.html" class="mobile-nav-btn" data-i18n="nav_home">Home</a>
+    <a href="/projects.html" class="mobile-nav-btn" data-i18n="nav_projects">Projects</a>
+    <a href="/index.html#services" class="mobile-nav-btn" data-i18n="nav_services">Services</a>
+    <a href="/contact.html" class="mobile-nav-btn" data-i18n="nav_contact">Contact</a>
+    <div class="mobile-nav-divider"></div>
+    <a href="/contact.html" class="mobile-nav-cta" data-i18n="nav_cta">Start a Project</a>
+  </div>
+
+  <main id="main-content">
+    <section class="error-section" aria-labelledby="error-heading">
+      <div class="wrap">
+        <div class="error-card reveal">
+          <p class="section-kicker" data-i18n="err_kicker">Error 404 · Page Not Found</p>
+          <div class="error-code tabular" aria-hidden="true">404</div>
+          <h1 class="section-title" id="error-heading" data-i18n="err_title">This page could not be found.</h1>
+          <p class="section-lead" data-i18n="err_lead">
+            The link you followed may be outdated or mistyped. You can return to the homepage, explore live WordPress builds, or reach out directly.
+          </p>
+
+          <div class="error-actions">
+            <a href="/index.html" class="btn-primary">
+              <span data-i18n="err_btn_home">Back to Homepage</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="/projects.html" class="btn-secondary" data-i18n="err_btn_projects">View Projects</a>
+          </div>
+
+          <div class="error-links-grid" aria-label="Helpful destinations">
+            <a href="/index.html#services" class="error-quick-link">
+              <span data-i18n="err_link_services">WordPress Services &amp; Tiers</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="/index.html#case-studies" class="error-quick-link">
+              <span data-i18n="err_link_cases">Project Case Studies</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="/index.html#faq" class="error-quick-link">
+              <span data-i18n="err_link_faq">Frequently Asked Questions</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="/contact.html" class="error-quick-link">
+              <span data-i18n="err_link_contact">Start a Project Inquiry</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====== QUIET FOOTER ====== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="nav-logo">T. Okhiria</span>
+          <p class="footer-copy" data-i18n="footer_copy">© 2026 Temperate Okhiria · WordPress Developer · Lagos, Nigeria</p>
+        </div>
+        <div class="footer-links">
+          <a href="/index.html" class="footer-link" data-i18n="nav_home">Home</a>
+          <a href="/projects.html" class="footer-link" data-i18n="nav_projects">Projects</a>
+          <a href="/contact.html" class="footer-link" data-i18n="nav_contact">Contact</a>
+          <a href="https://github.com/TemTechnology" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+          <a href="https://www.linkedin.com/in/temperate-okhiria-bb332926b/" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
+          <a href="https://wa.me/2348035498494" target="_blank" rel="noopener noreferrer" class="footer-link">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
