@@ -1,4 +1,5 @@
 import express from 'express';
+import fs from 'node:fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -13,6 +14,17 @@ app.use(express.static(__dirname));
 
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
+});
+
+// Support clean extensionless URLs (e.g. /about, /services/custom-themes, /projects/ghsei)
+app.get('*', (req, res, next) => {
+  if (path.extname(req.path)) return next();
+  const safePath = req.path.replace(/^\/+/, '');
+  const candidate = path.resolve(__dirname, `${safePath}.html`);
+  if (candidate.startsWith(__dirname) && fs.existsSync(candidate)) {
+    return res.sendFile(candidate);
+  }
+  return next();
 });
 
 app.use((req, res) => {

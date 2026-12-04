@@ -6,10 +6,15 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build": "node --check server.js && node --check js/main.js",
-    "lint": "node --check server.js && node --check js/main.js"
+    "generate": "node scripts/generate-pages.mjs",
+    "build": "node --check server.js && node --check js/main.js && node --check js/portfolio-logic.mjs",
+    "lint": "node --check server.js && node --check js/main.js && node --check js/portfolio-logic.mjs"
   },
   "dependencies": {
     "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@lobehub/icons-static-svg": "^1.107.0",
+    "simple-icons": "^16.39.0"
   }
 }
