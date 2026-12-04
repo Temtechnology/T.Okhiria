@@ -1,7 +1,7 @@
-# T. Okhiria | Web Designer & Developer
+# T. Okhiria | WordPress & Front-End Developer Portfolio
 
 > WordPress Designer & Front-End Developer based in Lagos, Nigeria.  
-> Building clean, purposeful websites for clients locally and worldwide.
+> Engineering clear, fast, and reliable websites, WooCommerce stores, LMS platforms, and front-end web applications for businesses, hiring teams, and agency partners.
 
 🌐 **Live Portfolio:** [tokhiria.vercel.app](https://tokhiria.vercel.app)  
 📧 **Email:** otemperate@gmail.com  
@@ -10,11 +10,9 @@
 
 ---
 
-## About This Project
+## Overview
 
-This is my personal portfolio website — designed, developed and deployed entirely by me.
-
-Built as a **multi-page static site** with clean semantic HTML, vanilla CSS and JavaScript. No frameworks, no page builders — every line written by hand.
+A complete multi-page portfolio and case-study architecture designed with an Apple-inspired editorial layout, custom 3D technical illustrations, interactive browser-framed previews, and an interactive **AI-Assisted Development & Intelligent Automation** ecosystem.
 
 ---
 
@@ -22,76 +20,76 @@ Built as a **multi-page static site** with clean semantic HTML, vanilla CSS and 
 
 | Layer | Technology |
 |---|---|
-| Structure | HTML5 |
-| Styling | CSS3 (custom properties, grid, flexbox) |
-| Scripting | Vanilla JavaScript (ES6+) |
-| Fonts | Space Grotesk + Fira Code (Google Fonts) |
-| Forms | Formspree |
-| Hosting | Vercel + GitHub Pages |
+| Structure | Semantic HTML5 (20 generated pages + `404.html` + `sitemap.xml`) |
+| Styling | Modern CSS3 (Custom Properties, Grid, Flexbox, Reduced Motion Support) |
+| Typography | Native System Stack (`SF Pro Display`, `SF Pro Text`, `-apple-system`, `ui-monospace`) |
+| Scripting | Vanilla JavaScript (`ES6+` modules) |
+| Build & Data | Node.js static page generator (`scripts/generate-pages.mjs`) + `tests/portfolio.test.ts` |
+| Forms | Formspree with client-side validation + WhatsApp & Email fallbacks |
+| Hosting | Vercel (`vercel.json` with `outputDirectory: "."` & `cleanUrls: true`) |
 
 ---
 
-## Pages
+## Site Architecture (20 Pages)
 
-- **`index.html`** — Home: Hero, About, Skills, Services, Process
-- **`projects.html`** — All 5 projects with case study details
-- **`contact.html`** — Contact form + all social links
-
----
-
-## Featured Projects
-
-### 1. GHSEI — Nonprofit Organization
-Full NGO website for a Nigerian nonprofit. Built with WordPress, ACF, CPT and a custom PHP certificate verification system built from scratch.  
-🔗 [globalhelpinitiative.org](https://globalhelpinitiative.org)
-
-### 2. Shoziq — Entertainment Marketplace
-Global platform connecting DJs, Musicians, Producers, MCs and Venues with clients booking talent for events worldwide.  
-Built with React + Vite, Tailwind CSS, Supabase and Capacitor.  
-🔗 [project-trvqe.vercel.app](https://project-trvqe.vercel.app)
-
-### 3. Green Garden Services
-Full business website for a gardening and landscaping service — built locally on XAMPP and deployed live with SSL and business email.  
-Built with WordPress and Elementor.
-
-### 4. VN MarketPlace
-Virtual Assistant and Admin Services Marketplace — service listings, provider registration, client messaging, search and filtering.  
-Built with WordPress, HivePress and Elementor.  
-🔗 [vnmarketplace.kesug.com](https://vnmarketplace.kesug.com)
-
-### 5. AbeyTrust Marketplace
-Contributed to a live tech e-commerce marketplace — structured and uploaded product listings, designed product graphics with CorelDraw.  
-🔗 [shop.abeytrust.com](https://shop.abeytrust.com)
+- **`index.html`** — Homepage: Interactive 3D Hero Preview, Selected Case Studies, AI-Assisted Development & Intelligent Automation Ecosystem, Services Ledger, 5-Step Client Engagement Sequence, and Collaboration Overview
+- **`about.html`** — Background & Story, Interactive Capabilities Matrix, 4-Step Delivery Workflow, and FAQ Accordion
+- **`services.html`** + **`/services/*.html` (6 pages)** — Dedicated specification pages for WordPress Business Websites, Custom PHP Themes, Elementor Pro Design, E-Commerce & WooCommerce, Website Redesigns, and LMS Academies
+- **`projects.html`** + **`/projects/*.html` (9 pages)** — Filterable portfolio archive (status, stack, live search) with full project case studies
+- **`contact.html`** — Validated inquiry form, WhatsApp, Email, LinkedIn, and GitHub links
 
 ---
 
+## Portfolio Case Studies (9 Projects)
 
-
-## Features
-
-Fast loading — no frameworks, pure HTML/CSS/JS
-Fully responsive — mobile, tablet and desktop
-Scroll animations on all sections
-Animated skill bars
-Working contact form via Formspree
-Active nav link highlights current page
-Dark theme with custom green accent
+1. **Global Help Initiative (GHSEI)** — Custom WordPress NGO platform with ACF, CPT, and a custom PHP certificate verification system · [globalhelpinitiative.org](https://globalhelpinitiative.org)
+2. **Shoziq Connect** — Entertainment talent marketplace built with React, Vite, Tailwind CSS, Supabase, and Capacitor · [shoziq.vercel.app](https://shoziq.vercel.app)
+3. **Idea Vector Academy** — Online learning platform staging build combining a bespoke PHP WordPress theme with LMS course workflows · [dev.ideavectorhq.com](https://dev.ideavectorhq.com/)
+4. **Kids Edutab** — Live WooCommerce e-commerce storefront for educational tablets and smart devices · [kidsedutab.com](https://kidsedutab.com/)
+5. **Idea Vector HQ** — Live corporate WordPress website structured around Business, Technology, Learning, and Execution · [ideavectorhq.com](https://ideavectorhq.com/)
+6. **TEMZI** — Self-initiated African-born social technology platform with social feed, chat rooms, games, commerce, and profiles · [temzi.vercel.app](https://temzi.vercel.app/)
+7. **VN MarketPlace** — Virtual assistant and administrative services directory built with WordPress, HivePress, and Elementor · [vnmarketplace.kesug.com](https://vnmarketplace.kesug.com)
+8. **AbeyTrust Marketplace** — Tech e-commerce catalog structure, WooCommerce listings, and CorelDraw product graphics · [abeytrust.com](https://abeytrust.com)
+9. **Green Garden Services** — Multi-page landscaping business website built locally on XAMPP and launched live with SSL and business email
 
 ---
 
+## AI-Assisted Development & Intelligent Automation
+
+Interactive ecosystem showcase featuring authentic brand workflows across:
+- **AI Development & Coding:** Claude, ChatGPT, Gemini, GitHub Copilot
+- **AI-Powered Design & Prototyping:** Lovable, Google AI Studio, Figma AI
+- **Automation & Workflow Intelligence:** n8n, Make, Zapier
+
+---
+
+## Local Development & Scripts
+
+```bash
+# Install dependencies (Express + SVG brand icon packages)
+npm install
+
+# Regenerate all 20 HTML pages + sitemap.xml from src/data/portfolio-data.mjs
+npm run generate
+
+# Run unit tests (filtering, contact validation, data & ecosystem integrity)
+npx tsx --test tests/portfolio.test.ts
+
+# Start local preview server on http://localhost:3000
+npm start
+```
+
+---
 
 ## Deployment
 
-Deployed on **Vercel** with automatic deploys on every push to `master`.
-
-Also available on **GitHub Pages:**  
-[temtechnology.github.io/T.Okhiria](https://temtechnology.github.io/T.Okhiria)
+Deployed on **Vercel** with automatic builds on every push to `master` via `vercel.json`.
 
 ---
 
 ## License
 
-This project is open source. Feel free to use it as inspiration — but please don't copy it directly and claim it as your own work.
+This project is open source. Feel free to inspect or learn from the architecture—please do not copy personal branding or case studies directly as your own work.
 
 ---
 
