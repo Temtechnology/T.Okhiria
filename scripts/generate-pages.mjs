@@ -28,6 +28,10 @@ function esc(str = '') {
 
 const ARROW_RIGHT_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`;
 const EXTERNAL_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
+const CHEVRON_DOWN_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>`;
+const SUN_SVG = `<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>`;
+const MOON_SVG = `<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+const ARROW_UP_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>`;
 
 function renderHead({
   title,
@@ -38,7 +42,7 @@ function renderHead({
 }) {
   const canonicalUrl = `${SITE_META.siteUrl}${canonicalPath}`;
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -47,6 +51,18 @@ function renderHead({
   <meta name="author" content="${esc(SITE_META.fullName)}">
   <meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}">
   <meta name="theme-color" content="#050a18">
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem('tokhiria-theme') === 'light' ? 'light' : 'dark';
+        var lang = localStorage.getItem('tokhiria-lang') === 'fr' ? 'fr' : 'en';
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.setAttribute('lang', lang);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#ffffff' : '#050a18');
+      } catch (e) {}
+    })();
+  </script>
   <link rel="canonical" href="${esc(canonicalUrl)}">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050a18'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='-apple-system,sans-serif' font-weight='700' font-size='26' fill='%23ffffff'%3ETO%3C/text%3E%3C/svg%3E">
   <meta property="og:type" content="website">
@@ -62,17 +78,25 @@ function renderHead({
 </head>`;
 }
 
-function renderHeader(activeKey) {
-  const navItems = [
-    { key: 'home', label: 'Home', href: '/index.html' },
-    { key: 'about', label: 'About', href: '/about.html' },
-    { key: 'services', label: 'Services', href: '/services.html' },
-    { key: 'projects', label: 'Projects', href: '/projects.html' },
-    { key: 'contact', label: 'Contact', href: '/contact.html' }
-  ];
+function renderLangSwitch(extraClass = '') {
+  return `<div class="lang-switch${extraClass ? ` ${extraClass}` : ''}" role="group" aria-label="Switch language" data-i18n-aria="lang.switchLabel">
+          <button type="button" class="lang-btn active" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="fr" aria-pressed="false">FR</button>
+        </div>`;
+}
 
-  return `<body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+function renderThemeToggleButton(idAttr = '', showLabel = false) {
+  return `<button type="button" class="theme-toggle-btn${showLabel ? ' with-label' : ''}"${idAttr ? ` id="${idAttr}"` : ''} aria-label="Switch to light mode" aria-pressed="false">
+          <span class="theme-toggle-icons" aria-hidden="true">${SUN_SVG}${MOON_SVG}</span>
+          ${showLabel ? '<span class="theme-toggle-text" data-theme-label>Dark</span>' : ''}
+        </button>`;
+}
+
+function renderHeader(activeKey) {
+  const featuredDropdownProjects = PROJECTS.filter((p) => p.featuredOnHome).slice(0, 6);
+
+  return `<body id="top">
+  <a href="#main-content" class="skip-link" data-i18n="skip.link">Skip to main content</a>
   <div class="scroll-progress" aria-hidden="true">
     <div class="scroll-progress-bar" id="scrollProgressBar"></div>
   </div>
@@ -82,33 +106,131 @@ function renderHeader(activeKey) {
       <a href="/index.html" class="nav-logo">${esc(SITE_META.brand)}</a>
 
       <nav class="nav-links" aria-label="Primary navigation">
-        ${navItems
-          .map(
-            (item) =>
-              `<a href="${item.href}" class="nav-link${activeKey === item.key ? ' active' : ''}">${item.label}</a>`
-          )
-          .join('\n        ')}
+        <a href="/index.html" class="nav-link${activeKey === 'home' ? ' active' : ''}" data-i18n="nav.home">Home</a>
+        <a href="/about.html" class="nav-link${activeKey === 'about' ? ' active' : ''}" data-i18n="nav.about">About</a>
+
+        <div class="nav-dropdown" data-nav-dropdown="services">
+          <div class="nav-dropdown-trigger">
+            <a href="/services.html" class="nav-link${activeKey === 'services' ? ' active' : ''}" data-i18n="nav.services">Services</a>
+            <button type="button" class="nav-caret-btn" aria-expanded="false" aria-controls="navDropServices" aria-label="Services menu">
+              ${CHEVRON_DOWN_SVG}
+            </button>
+          </div>
+          <div class="nav-dropdown-panel" id="navDropServices" role="region" aria-label="Services submenu">
+            <div class="nav-drop-header">
+              <span class="nav-drop-heading" data-i18n="nav.dropdown.servicesHeading">Specialized Engineering Services</span>
+              <span class="nav-drop-count tabular">06</span>
+            </div>
+            <div class="nav-drop-grid">
+              ${SERVICES.map(
+                (srv) => `<a href="/services/${srv.slug}.html" class="nav-drop-item">
+                <span class="nav-drop-index tabular">${esc(srv.index)}</span>
+                <span class="nav-drop-copy">
+                  <span class="nav-drop-title" data-i18n="srv.${esc(srv.slug)}">${esc(srv.shortTitle)}</span>
+                  <span class="nav-drop-sub">${esc(srv.tagline)}</span>
+                </span>
+              </a>`
+              ).join('\n              ')}
+            </div>
+            <div class="nav-drop-footer">
+              <a href="/services.html" class="nav-drop-all">
+                <span data-i18n="nav.dropdown.servicesAll">Compare all 6 services &amp; tiers</span>
+                ${ARROW_RIGHT_SVG}
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-dropdown" data-nav-dropdown="projects">
+          <div class="nav-dropdown-trigger">
+            <a href="/projects.html" class="nav-link${activeKey === 'projects' ? ' active' : ''}" data-i18n="nav.projects">Projects</a>
+            <button type="button" class="nav-caret-btn" aria-expanded="false" aria-controls="navDropProjects" aria-label="Projects menu">
+              ${CHEVRON_DOWN_SVG}
+            </button>
+          </div>
+          <div class="nav-dropdown-panel" id="navDropProjects" role="region" aria-label="Projects submenu">
+            <div class="nav-drop-header">
+              <span class="nav-drop-heading" data-i18n="nav.dropdown.projectsHeading">Selected Live Builds &amp; Case Studies</span>
+              <span class="nav-drop-count tabular">0${PROJECTS.length}</span>
+            </div>
+            <div class="nav-drop-grid">
+              ${featuredDropdownProjects
+                .map(
+                  (proj, idx) => `<a href="/projects/${proj.slug}.html" class="nav-drop-item">
+                <span class="nav-drop-index tabular">0${idx + 1}</span>
+                <span class="nav-drop-copy">
+                  <span class="nav-drop-title">${esc(proj.title)}</span>
+                  <span class="nav-drop-sub">${esc(proj.typeLabel)} · ${esc(proj.year)}</span>
+                </span>
+              </a>`
+                )
+                .join('\n              ')}
+            </div>
+            <div class="nav-drop-footer">
+              <a href="/projects.html" class="nav-drop-all">
+                <span data-i18n="nav.dropdown.projectsAll">Explore all ${PROJECTS.length} case studies</span>
+                ${ARROW_RIGHT_SVG}
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="/contact.html" class="nav-link${activeKey === 'contact' ? ' active' : ''}" data-i18n="nav.contact">Contact</a>
       </nav>
 
       <div class="nav-action">
-        <a href="/contact.html" class="nav-cta">Start a Project</a>
+        ${renderLangSwitch()}
+        ${renderThemeToggleButton('themeToggle', false)}
+        <a href="/contact.html" class="nav-cta" data-i18n="nav.cta">Start a Project</a>
       </div>
 
-      <button class="nav-hamburger" id="hamburger" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNav">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="nav-mobile-controls">
+        ${renderLangSwitch('compact')}
+        ${renderThemeToggleButton('mobileThemeToggle', false)}
+        <button class="nav-hamburger" id="hamburger" type="button" aria-label="Toggle navigation menu" data-i18n-aria="nav.menuToggle" aria-expanded="false" aria-controls="mobileNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <div class="mobile-nav-backdrop" id="mobileNavBackdrop" aria-hidden="true"></div>
   <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
-    ${navItems
-      .map(
-        (item) =>
-          `<a href="${item.href}" class="mobile-nav-link${activeKey === item.key ? ' active' : ''}">${item.label}</a>`
-      )
-      .join('\n    ')}
-    <a href="/contact.html" class="mobile-nav-cta">Start a Project</a>
+    <a href="/index.html" class="mobile-nav-link${activeKey === 'home' ? ' active' : ''}" data-i18n="nav.home">Home</a>
+    <a href="/about.html" class="mobile-nav-link${activeKey === 'about' ? ' active' : ''}" data-i18n="nav.about">About</a>
+
+    <div class="mobile-nav-group">
+      <div class="mobile-nav-group-row">
+        <a href="/services.html" class="mobile-nav-link${activeKey === 'services' ? ' active' : ''}" data-i18n="nav.services">Services</a>
+        <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mobileSubServices" aria-label="Expand Services submenu">
+          ${CHEVRON_DOWN_SVG}
+        </button>
+      </div>
+      <div class="mobile-sub-list" id="mobileSubServices" hidden>
+        ${SERVICES.map(
+          (srv) => `<a href="/services/${srv.slug}.html" class="mobile-sub-link"><span class="tabular">${esc(srv.index)}</span> · <span data-i18n="srv.${esc(srv.slug)}">${esc(srv.shortTitle)}</span></a>`
+        ).join('\n        ')}
+      </div>
+    </div>
+
+    <div class="mobile-nav-group">
+      <div class="mobile-nav-group-row">
+        <a href="/projects.html" class="mobile-nav-link${activeKey === 'projects' ? ' active' : ''}" data-i18n="nav.projects">Projects</a>
+        <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mobileSubProjects" aria-label="Expand Projects submenu">
+          ${CHEVRON_DOWN_SVG}
+        </button>
+      </div>
+      <div class="mobile-sub-list" id="mobileSubProjects" hidden>
+        ${featuredDropdownProjects
+          .map(
+            (proj) => `<a href="/projects/${proj.slug}.html" class="mobile-sub-link">${esc(proj.title)} · <span>${esc(proj.typeLabel)}</span></a>`
+          )
+          .join('\n        ')}
+      </div>
+    </div>
+
+    <a href="/contact.html" class="mobile-nav-link${activeKey === 'contact' ? ' active' : ''}" data-i18n="nav.contact">Contact</a>
+    <a href="/contact.html" class="mobile-nav-cta" data-i18n="nav.cta">Start a Project</a>
   </nav>`;
 }
 
@@ -117,15 +239,15 @@ function renderClosingCta() {
     <div class="wrap">
       <div class="cta-band-inner reveal">
         <div>
-          <p class="eyebrow" style="color: var(--accent-on-dark);">Start a Conversation</p>
-          <h2 class="section-title">Ready to build or upgrade your website?</h2>
-          <p class="section-lead" style="margin-top: 12px; color: var(--ink-on-dark-muted);">
+          <p class="eyebrow" style="color: var(--accent-on-dark);" data-i18n="cta.eyebrow">Start a Conversation</p>
+          <h2 class="section-title" data-i18n="cta.title">Ready to build or upgrade your website?</h2>
+          <p class="section-lead" style="margin-top: 12px; color: var(--ink-on-dark-muted);" data-i18n="cta.lead">
             Whether you need a custom WordPress build, an e-commerce storefront, front-end engineering, or workflow automation support, let’s discuss your requirements.
           </p>
         </div>
         <div class="cta-banner-actions">
-          <a href="/contact.html" class="btn-primary">Start a Project ${ARROW_RIGHT_SVG}</a>
-          <a href="${SITE_META.whatsappUrl}" target="_blank" rel="noopener noreferrer" class="btn-ghost-dark">Message on WhatsApp</a>
+          <a href="/contact.html" class="btn-primary"><span data-i18n="cta.primary">Start a Project</span> ${ARROW_RIGHT_SVG}</a>
+          <a href="${SITE_META.whatsappUrl}" target="_blank" rel="noopener noreferrer" class="btn-ghost-dark" data-i18n="cta.whatsapp">Message on WhatsApp</a>
         </div>
       </div>
     </div>
@@ -135,20 +257,63 @@ function renderClosingCta() {
 function renderFooter() {
   return `<footer class="site-footer">
     <div class="wrap">
-      <div class="footer-inner">
-        <div>
+      <div class="footer-grid">
+        <div class="footer-brand-col">
           <a href="/index.html" class="nav-logo">${esc(SITE_META.brand)}</a>
-          <p class="footer-copy">© 2026 ${esc(SITE_META.fullName)} · ${esc(SITE_META.role)} · Lagos, Nigeria</p>
+          <p class="footer-bio" data-i18n="footer.bio">
+            WordPress Designer &amp; Front-End Developer in Lagos engineering custom themes, WooCommerce storefronts, LMS academies, and AI-assisted web solutions.
+          </p>
+          <p class="footer-availability" data-i18n="footer.availability">Available for Projects &amp; Roles · WAT (UTC+1)</p>
         </div>
-        <div class="footer-links">
-          <a href="/about.html" class="footer-link">About</a>
-          <a href="/services.html" class="footer-link">Services</a>
-          <a href="/projects.html" class="footer-link">Projects</a>
-          <a href="/contact.html" class="footer-link">Contact</a>
-          <a href="${SITE_META.githubUrl}" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
-          <a href="${SITE_META.linkedinUrl}" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
-          <a href="${SITE_META.whatsappUrl}" target="_blank" rel="noopener noreferrer" class="footer-link">WhatsApp</a>
+
+        <div class="footer-col">
+          <h3 class="footer-col-title" data-i18n="footer.colNav">Navigation</h3>
+          <ul class="footer-col-list">
+            <li><a href="/index.html" class="footer-link" data-i18n="nav.home">Home</a></li>
+            <li><a href="/about.html" class="footer-link" data-i18n="nav.about">About</a></li>
+            <li><a href="/services.html" class="footer-link" data-i18n="nav.services">Services</a></li>
+            <li><a href="/projects.html" class="footer-link" data-i18n="nav.projects">Projects</a></li>
+            <li><a href="/contact.html" class="footer-link" data-i18n="nav.contact">Contact</a></li>
+          </ul>
         </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col-title" data-i18n="footer.colServices">Core Services</h3>
+          <ul class="footer-col-list">
+            ${SERVICES.map(
+              (srv) => `<li><a href="/services/${srv.slug}.html" class="footer-link" data-i18n="srv.${esc(srv.slug)}">${esc(srv.shortTitle)}</a></li>`
+            ).join('\n            ')}
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col-title" data-i18n="footer.colConnect">Direct Connect &amp; Preferences</h3>
+          <ul class="footer-col-list">
+            <li><a href="${SITE_META.whatsappUrl}" target="_blank" rel="noopener noreferrer" class="footer-link">WhatsApp · ${esc(SITE_META.whatsappDisplay)}</a></li>
+            <li><a href="mailto:${esc(SITE_META.email)}" class="footer-link">${esc(SITE_META.email)}</a></li>
+            <li><a href="${SITE_META.githubUrl}" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub · TemTechnology</a></li>
+            <li><a href="${SITE_META.linkedinUrl}" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a></li>
+          </ul>
+
+          <div class="footer-prefs">
+            <div class="footer-pref-item">
+              <span class="footer-pref-label" data-i18n="footer.themeHeading">Theme</span>
+              ${renderThemeToggleButton('footerThemeToggle', true)}
+            </div>
+            <div class="footer-pref-item">
+              <span class="footer-pref-label" data-i18n="footer.langHeading">Language</span>
+              ${renderLangSwitch()}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy" data-i18n="footer.copyright">© 2026 ${esc(SITE_META.fullName)} · Built in Lagos, Nigeria</p>
+        <a href="#top" class="footer-back-top">
+          <span data-i18n="footer.backToTop">Back to top</span>
+          ${ARROW_UP_SVG}
+        </a>
       </div>
     </div>
   </footer>
@@ -160,9 +325,9 @@ function renderFooter() {
 function renderAiEcosystemSection() {
   const defaultTool = AI_ECOSYSTEM.tools[0];
   const groupDefs = [
-    { id: 'development', label: 'AI Development & Coding' },
-    { id: 'design', label: 'AI-Powered Design & Prototyping' },
-    { id: 'automation', label: 'Automation & Workflow Intelligence' }
+    { id: 'development', label: 'AI Development & Coding', i18nKey: 'ai.group.development' },
+    { id: 'design', label: 'AI-Powered Design & Prototyping', i18nKey: 'ai.group.design' },
+    { id: 'automation', label: 'Automation & Workflow Intelligence', i18nKey: 'ai.group.automation' }
   ];
 
   let nodeCounter = 0;
@@ -170,9 +335,9 @@ function renderAiEcosystemSection() {
   return `<section class="section-block section-navy" id="ai-automation" aria-labelledby="ai-ecosystem-heading">
       <div class="wrap">
         <div class="ai-ecosystem-head reveal">
-          <p class="eyebrow">Modern Development Stack</p>
-          <h2 class="section-title" id="ai-ecosystem-heading">${esc(AI_ECOSYSTEM.heading)}</h2>
-          <p class="section-lead" style="margin-top: 16px;">${esc(AI_ECOSYSTEM.supportingStatement)}</p>
+          <p class="eyebrow" data-i18n="ai.eyebrow">Modern Development Stack</p>
+          <h2 class="section-title" id="ai-ecosystem-heading" data-i18n="ai.heading">${esc(AI_ECOSYSTEM.heading)}</h2>
+          <p class="section-lead" style="margin-top: 16px;" data-i18n="ai.supporting">${esc(AI_ECOSYSTEM.supportingStatement)}</p>
         </div>
 
         <div class="ai-ecosystem-stage">
@@ -182,8 +347,8 @@ function renderAiEcosystemSection() {
                 <img src="${SITE_META.generatedAssets.automationHub}" alt="3D isometric illustration of an intelligent development and automation pipeline hub" width="960" height="540" referrerpolicy="no-referrer">
               </div>
               <div class="ecosystem-hub-summary">
-                <h3>Human-led engineering, amplified by modern AI workflows</h3>
-                <p>
+                <h3 data-i18n="ai.hubTitle">Human-led engineering, amplified by modern AI workflows</h3>
+                <p data-i18n="ai.hubDesc">
                   Select or hover any platform below to inspect how it fits into my research, architecture, prototyping, and automation workflow.
                 </p>
               </div>
@@ -195,7 +360,7 @@ function renderAiEcosystemSection() {
                   const tools = AI_ECOSYSTEM.tools.filter((t) => t.group === grp.id);
                   return `
               <div class="ecosystem-cluster-row">
-                <div class="ecosystem-cluster-label">${esc(grp.label)}</div>
+                <div class="ecosystem-cluster-label" data-i18n="${esc(grp.i18nKey)}">${esc(grp.label)}</div>
                 <div class="ecosystem-nodes-row" role="group" aria-label="${esc(grp.label)} tools">
                   ${tools
                     .map((tool) => {
@@ -240,21 +405,21 @@ function renderAiEcosystemSection() {
 
               <div class="inspector-specs" style="margin-top: 22px;">
                 <div class="inspector-spec-row">
-                  <div class="inspector-spec-label">What it is used for</div>
+                  <div class="inspector-spec-label" data-i18n="ai.inspector.usedFor">What it is used for</div>
                   <p class="inspector-spec-text" id="inspectorUsedFor">${esc(defaultTool.usedFor)}</p>
                 </div>
                 <div class="inspector-spec-row">
-                  <div class="inspector-spec-label">How it fits into my workflow</div>
+                  <div class="inspector-spec-label" data-i18n="ai.inspector.workflowFit">How it fits into my workflow</div>
                   <p class="inspector-spec-text" id="inspectorWorkflow">${esc(defaultTool.workflowFit)}</p>
                 </div>
                 <div class="inspector-spec-row">
-                  <div class="inspector-spec-label">Problem it helps solve</div>
+                  <div class="inspector-spec-label" data-i18n="ai.inspector.problemSolved">Problem it helps solve</div>
                   <p class="inspector-spec-text" id="inspectorProblem">${esc(defaultTool.problemSolved)}</p>
                 </div>
               </div>
             </div>
 
-            <p class="inspector-hint">
+            <p class="inspector-hint" data-i18n="ai.inspector.hint">
               Hover, focus, or tap any logo on the left to inspect its specific role in production work.
             </p>
           </aside>
@@ -263,11 +428,11 @@ function renderAiEcosystemSection() {
         <div class="ai-capability-columns reveal">
           ${AI_ECOSYSTEM.groups
             .map(
-              (group) => `
+              (group, idx) => `
           <div class="ai-cap-col">
             <span class="ai-cap-index tabular">${esc(group.index)}.</span>
-            <h3 class="ai-cap-title">${esc(group.title)}</h3>
-            <p class="ai-cap-sub">${esc(group.subtitle)}</p>
+            <h3 class="ai-cap-title" data-i18n="ai.cap${idx + 1}.title">${esc(group.title)}</h3>
+            <p class="ai-cap-sub" data-i18n="ai.cap${idx + 1}.sub">${esc(group.subtitle)}</p>
             <ul class="ai-cap-list">
               ${group.capabilities.map((cap) => `<li>${esc(cap)}</li>`).join('')}
             </ul>
@@ -276,7 +441,7 @@ function renderAiEcosystemSection() {
             .join('')}
         </div>
 
-        <p class="ai-closing-quote reveal">“${esc(AI_ECOSYSTEM.closingStatement)}”</p>
+        <p class="ai-closing-quote reveal" data-i18n="ai.closing">“${esc(AI_ECOSYSTEM.closingStatement)}”</p>
       </div>
     </section>`;
 }
@@ -287,10 +452,10 @@ function renderWorkWithMeSection() {
       <div class="wrap">
         <div class="section-head-split reveal">
           <div>
-            <p class="eyebrow">How to Work With Me</p>
-            <h2 class="section-title" id="work-with-me-heading">Five clear steps from exploring work to starting your build.</h2>
+            <p class="eyebrow" data-i18n="journey.eyebrow">How to Work With Me</p>
+            <h2 class="section-title" id="work-with-me-heading" data-i18n="journey.title">Five clear steps from exploring work to starting your build.</h2>
           </div>
-          <a href="/contact.html" class="btn-primary">Start a Project ${ARROW_RIGHT_SVG}</a>
+          <a href="/contact.html" class="btn-primary"><span data-i18n="nav.cta">Start a Project</span> ${ARROW_RIGHT_SVG}</a>
         </div>
 
         <div class="journey-layout">
@@ -339,8 +504,8 @@ function renderWorkWithMeSection() {
 
               <div class="journey-stage-footer">
                 <div style="display: flex; gap: 8px;">
-                  <button type="button" id="journeyPrevBtn" class="btn-ghost-dark" style="min-height: 38px; padding: 6px 14px; font-size: 0.84rem;" aria-label="Previous step">Previous</button>
-                  <button type="button" id="journeyNextBtn" class="btn-ghost-dark" style="min-height: 38px; padding: 6px 14px; font-size: 0.84rem;" aria-label="Next step">Next Step</button>
+                  <button type="button" id="journeyPrevBtn" class="btn-ghost-dark" style="min-height: 38px; padding: 6px 14px; font-size: 0.84rem;" aria-label="Previous step" data-i18n="journey.prev">Previous</button>
+                  <button type="button" id="journeyNextBtn" class="btn-ghost-dark" style="min-height: 38px; padding: 6px 14px; font-size: 0.84rem;" aria-label="Next step" data-i18n="journey.next">Next Step</button>
                 </div>
                 <a href="${esc(firstStep.ctaHref)}" id="journeyStageCta" class="btn-link" style="color: var(--accent-on-dark);">
                   <span data-cta-text>${esc(firstStep.ctaLabel)}</span> ${ARROW_RIGHT_SVG}
@@ -369,16 +534,16 @@ ${renderHeader('home')}
       <div class="wrap">
         <div class="hero-split">
           <div class="hero-copy">
-            <p class="eyebrow">WordPress &amp; Front-End Developer · Lagos, Nigeria</p>
-            <h1 class="hero-title" id="hero-heading">Websites engineered for clarity, speed, and real business utility.</h1>
-            <p class="hero-desc">
+            <p class="eyebrow" data-i18n="hero.eyebrow">WordPress &amp; Front-End Developer · Lagos, Nigeria</p>
+            <h1 class="hero-title" id="hero-heading" data-i18n="hero.title">Websites engineered for clarity, speed, and real business utility.</h1>
+            <p class="hero-desc" data-i18n="hero.desc">
               I'm Temperate Okhiria. I design and engineer custom WordPress themes, Elementor Pro systems, WooCommerce storefronts, LMS platforms, and React web applications—combining hand-written code with modern AI-assisted development and automation workflows.
             </p>
             <div class="hero-actions">
-              <a href="/contact.html" class="btn-primary">Start a Project ${ARROW_RIGHT_SVG}</a>
-              <a href="/projects.html" class="btn-secondary">Explore Case Studies</a>
+              <a href="/contact.html" class="btn-primary"><span data-i18n="hero.ctaPrimary">Start a Project</span> ${ARROW_RIGHT_SVG}</a>
+              <a href="/projects.html" class="btn-secondary" data-i18n="hero.ctaSecondary">Explore Case Studies</a>
             </div>
-            <p class="hero-audience-note">
+            <p class="hero-audience-note" data-i18n="hero.audience">
               Built for business owners launching credible web platforms, recruiters evaluating practical front-end &amp; WordPress code, and creative agencies seeking a dependable build partner.
             </p>
           </div>
@@ -405,8 +570,8 @@ ${renderHeader('home')}
                     data-token-alt="Isometric 3D technical cutaway illustrating modular WordPress, code, and responsive screen architecture"
                     data-token-detail="Custom PHP templates, Custom Post Types (CPT), and ACF workflows without plugin bloat."
                     data-token-href="/services/custom-themes.html">
-                    <span class="studio-token-code">01 · WordPress</span>
-                    <span class="studio-token-label">Custom Themes</span>
+                    <span class="studio-token-code" data-i18n="hero.token1.code">01 · WordPress</span>
+                    <span class="studio-token-label" data-i18n="hero.token1.label">Custom Themes</span>
                   </button>
                   <button type="button" class="studio-token" aria-pressed="false"
                     data-token-url="tokhiria.studio/workflows/ai-automation"
@@ -414,8 +579,8 @@ ${renderHeader('home')}
                     data-token-alt="3D isometric hardware and pipeline hub representing AI-assisted engineering and workflow automation"
                     data-token-detail="AI-assisted debugging, rapid UI prototyping, and workflow automation with n8n, Make, and Zapier."
                     data-token-href="#ai-automation">
-                    <span class="studio-token-code">02 · AI &amp; Automation</span>
-                    <span class="studio-token-label">Smart Workflows</span>
+                    <span class="studio-token-code" data-i18n="hero.token2.code">02 · AI &amp; Automation</span>
+                    <span class="studio-token-label" data-i18n="hero.token2.label">Smart Workflows</span>
                   </button>
                   <button type="button" class="studio-token" aria-pressed="false"
                     data-token-url="tokhiria.studio/products/shoziq-connect"
@@ -423,14 +588,14 @@ ${renderHeader('home')}
                     data-token-alt="3D illustration of developer Temperate Okhiria working on responsive front-end layouts"
                     data-token-detail="Semantic HTML5, modern CSS3, ES6+ JavaScript, React &amp; Vite interfaces deployed cleanly."
                     data-token-href="/projects/shoziq-connect.html">
-                    <span class="studio-token-code">03 · Front-End</span>
-                    <span class="studio-token-label">React &amp; UI</span>
+                    <span class="studio-token-code" data-i18n="hero.token3.code">03 · Front-End</span>
+                    <span class="studio-token-label" data-i18n="hero.token3.label">React &amp; UI</span>
                   </button>
                 </div>
 
                 <div class="studio-token-caption">
                   <span id="studioTokenCaption">Custom PHP templates, Custom Post Types (CPT), and ACF workflows without plugin bloat.</span>
-                  <a id="studioTokenLink" href="/services/custom-themes.html" class="btn-link" style="color: var(--accent-on-dark);">Explore ${ARROW_RIGHT_SVG}</a>
+                  <a id="studioTokenLink" href="/services/custom-themes.html" class="btn-link" style="color: var(--accent-on-dark);"><span data-i18n="hero.tokenExplore">Explore</span> ${ARROW_RIGHT_SVG}</a>
                 </div>
               </div>
             </div>
@@ -442,20 +607,20 @@ ${renderHeader('home')}
         <div class="wrap">
           <div class="fact-grid">
             <div class="fact-item">
-              <div class="fact-label">Core Engineering</div>
+              <div class="fact-label" data-i18n="hero.fact1.label">Core Engineering</div>
               <div class="fact-value">WordPress, PHP &amp; ACF</div>
             </div>
             <div class="fact-item">
-              <div class="fact-label">Front-End &amp; Product</div>
+              <div class="fact-label" data-i18n="hero.fact2.label">Front-End &amp; Product</div>
               <div class="fact-value">HTML5 · CSS3 · JS · React</div>
             </div>
             <div class="fact-item">
-              <div class="fact-label">Location &amp; Timezone</div>
+              <div class="fact-label" data-i18n="hero.fact3.label">Location &amp; Timezone</div>
               <div class="fact-value">${esc(SITE_META.location)}</div>
             </div>
             <div class="fact-item">
-              <div class="fact-label">Availability</div>
-              <div class="fact-value meta-live">Available for Hire &amp; Projects</div>
+              <div class="fact-label" data-i18n="hero.fact4.label">Availability</div>
+              <div class="fact-value meta-live" data-i18n="hero.fact4.value">Available for Hire &amp; Projects</div>
             </div>
           </div>
         </div>
@@ -467,10 +632,10 @@ ${renderHeader('home')}
       <div class="wrap">
         <div class="section-head-split reveal">
           <div>
-            <p class="eyebrow">Selected Case Studies</p>
-            <h2 class="section-title" id="selected-work-heading">Digital products and client platforms built for real use.</h2>
+            <p class="eyebrow" data-i18n="work.eyebrow">Selected Case Studies</p>
+            <h2 class="section-title" id="selected-work-heading" data-i18n="work.title">Digital products and client platforms built for real use.</h2>
           </div>
-          <a href="/projects.html" class="btn-link">View all ${PROJECTS.length} case studies ${ARROW_RIGHT_SVG}</a>
+          <a href="/projects.html" class="btn-link"><span data-i18n="work.viewAll">View all ${PROJECTS.length} case studies</span> ${ARROW_RIGHT_SVG}</a>
         </div>
 
         <div class="editorial-projects-list">
@@ -505,10 +670,10 @@ ${renderHeader('home')}
               <p class="editorial-project-summary">${esc(project.summary)}</p>
               <p class="tech-inline">${esc(project.technologies.join(' · '))}</p>
               <div class="editorial-project-actions">
-                <a href="/projects/${project.slug}.html" class="btn-link">Read Case Study ${ARROW_RIGHT_SVG}</a>
+                <a href="/projects/${project.slug}.html" class="btn-link"><span data-i18n="work.readCase">Read Case Study</span> ${ARROW_RIGHT_SVG}</a>
                 ${
                   project.liveUrl
-                    ? `<a href="${esc(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="meta-line">Visit live site ${EXTERNAL_SVG}</a>`
+                    ? `<a href="${esc(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="meta-line"><span data-i18n="work.visitLive">Visit live site</span> ${EXTERNAL_SVG}</a>`
                     : `<span class="meta-line">Role: ${esc(project.role)}</span>`
                 }
               </div>
@@ -528,16 +693,16 @@ ${renderHeader('home')}
       <div class="wrap">
         <div class="services-stage-grid">
           <div class="services-visual-sticky reveal">
-            <p class="eyebrow">Services</p>
-            <h2 class="section-title" id="services-preview-heading">Six focused ways I build for businesses and teams.</h2>
-            <p class="section-lead">
+            <p class="eyebrow" data-i18n="services.eyebrow">Services</p>
+            <h2 class="section-title" id="services-preview-heading" data-i18n="services.title">Six focused ways I build for businesses and teams.</h2>
+            <p class="section-lead" data-i18n="services.lead">
               Every service opens a dedicated specification page covering the problems solved, deliverables, technology stack, and relevant real-world builds.
             </p>
             <div class="studio-illustration-frame">
               <img src="${SITE_META.generatedAssets.craftProcess}" alt="3D illustration depicting wireframe blueprint evolving into a finished responsive website" referrerpolicy="no-referrer">
             </div>
             <div>
-              <a href="/services.html" class="btn-secondary">Compare All Services &amp; Tiers ${ARROW_RIGHT_SVG}</a>
+              <a href="/services.html" class="btn-secondary"><span data-i18n="services.compareCta">Compare All Services &amp; Tiers</span> ${ARROW_RIGHT_SVG}</a>
             </div>
           </div>
 
@@ -566,33 +731,33 @@ ${renderHeader('home')}
       <div class="wrap">
         <div class="section-head-split reveal">
           <div>
-            <p class="eyebrow">Collaboration</p>
-            <h2 class="section-title" id="audiences-heading">Built for business owners, hiring teams, and agency partners.</h2>
+            <p class="eyebrow" data-i18n="collab.eyebrow">Collaboration</p>
+            <h2 class="section-title" id="audiences-heading" data-i18n="collab.title">Built for business owners, hiring teams, and agency partners.</h2>
           </div>
-          <a href="/about.html" class="btn-link">More about my background ${ARROW_RIGHT_SVG}</a>
+          <a href="/about.html" class="btn-link"><span data-i18n="collab.moreLink">More about my background</span> ${ARROW_RIGHT_SVG}</a>
         </div>
 
         <div class="audiences-strip reveal">
           <div class="audience-column">
-            <span class="audience-index tabular">01 · Business Owners</span>
-            <h3 class="audience-title">End-to-end delivery without guesswork</h3>
-            <p class="audience-desc">
+            <span class="audience-index tabular" data-i18n="collab.col1.eyebrow">01 · Business Owners</span>
+            <h3 class="audience-title" data-i18n="collab.col1.title">End-to-end delivery without guesswork</h3>
+            <p class="audience-desc" data-i18n="collab.col1.desc">
               From structuring your pages to local XAMPP staging, WooCommerce payments, SSL setup, business email configuration, and team handover.
             </p>
           </div>
 
           <div class="audience-column">
-            <span class="audience-index tabular">02 · Recruiters &amp; Employers</span>
-            <h3 class="audience-title">Production habits proven in live code</h3>
-            <p class="audience-desc">
+            <span class="audience-index tabular" data-i18n="collab.col2.eyebrow">02 · Recruiters &amp; Employers</span>
+            <h3 class="audience-title" data-i18n="collab.col2.title">Production habits proven in live code</h3>
+            <p class="audience-desc" data-i18n="collab.col2.desc">
               Practical experience spanning custom WordPress PHP themes, ACF, CPT, semantic HTML5, modern CSS3, JavaScript, React, and AI-assisted workflows.
             </p>
           </div>
 
           <div class="audience-column">
-            <span class="audience-index tabular">03 · Creative &amp; Tech Agencies</span>
-            <h3 class="audience-title">Dependable execution on schedule</h3>
-            <p class="audience-desc">
+            <span class="audience-index tabular" data-i18n="collab.col3.eyebrow">03 · Creative &amp; Tech Agencies</span>
+            <h3 class="audience-title" data-i18n="collab.col3.title">Dependable execution on schedule</h3>
+            <p class="audience-desc" data-i18n="collab.col3.desc">
               Clean translation of Figma designs into responsive Elementor Pro design systems, bespoke PHP templates, or modular front-end builds.
             </p>
           </div>
@@ -617,12 +782,12 @@ ${renderHeader('about')}
     <section class="page-hero">
       <div class="wrap">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="/index.html">Home</a>
+          <a href="/index.html" data-i18n="nav.home">Home</a>
           <span aria-hidden="true">/</span>
-          <span aria-current="page">About</span>
+          <span aria-current="page" data-i18n="nav.about">About</span>
         </nav>
-        <p class="eyebrow">About Temperate</p>
-        <h1 class="page-hero-title">Practical web engineering grounded in real production delivery.</h1>
+        <p class="eyebrow" data-i18n="about.eyebrow">About Temperate</p>
+        <h1 class="page-hero-title" data-i18n="about.heroTitle">Practical web engineering grounded in real production delivery.</h1>
         <p class="page-hero-lead">
           I'm Temperate E. Okhiria, a WordPress Designer and Front-End Developer based in Lagos, Nigeria—building purposeful websites and web platforms for businesses, agencies, and teams.
         </p>
@@ -811,14 +976,14 @@ ${renderHeader('services')}
     <section class="page-hero">
       <div class="wrap">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="/index.html">Home</a>
+          <a href="/index.html" data-i18n="nav.home">Home</a>
           <span aria-hidden="true">/</span>
-          <span aria-current="page">Services</span>
+          <span aria-current="page" data-i18n="nav.services">Services</span>
         </nav>
         <div class="page-hero-grid">
           <div>
-            <p class="eyebrow">Services</p>
-            <h1 class="page-hero-title">WordPress &amp; front-end engineering tailored to your scope.</h1>
+            <p class="eyebrow" data-i18n="servicesPage.eyebrow">Services</p>
+            <h1 class="page-hero-title" data-i18n="servicesPage.heroTitle">WordPress &amp; front-end engineering tailored to your scope.</h1>
             <p class="page-hero-lead">
               Select any service below to review the specific problems it solves, included deliverables, technical stack, and related builds.
             </p>
@@ -1054,12 +1219,12 @@ ${renderHeader('projects')}
     <section class="page-hero">
       <div class="wrap">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="/index.html">Home</a>
+          <a href="/index.html" data-i18n="nav.home">Home</a>
           <span aria-hidden="true">/</span>
-          <span aria-current="page">Projects</span>
+          <span aria-current="page" data-i18n="nav.projects">Projects</span>
         </nav>
-        <p class="eyebrow">Portfolio Archive</p>
-        <h1 class="page-hero-title">Client builds, personal products, and active engineering work.</h1>
+        <p class="eyebrow" data-i18n="projectsPage.eyebrow">Portfolio Archive</p>
+        <h1 class="page-hero-title" data-i18n="projectsPage.heroTitle">Client builds, personal products, and active engineering work.</h1>
         <p class="page-hero-lead">
           Every entry opens its own dedicated case study detailing the background, problem solved, my role, technologies, build process, visuals, and real outcome.
         </p>
@@ -1072,32 +1237,32 @@ ${renderHeader('projects')}
           <div class="toolbar-top">
             <div class="segmented-group" role="group" aria-label="Filter projects by status">
               <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">
-                <span>All Work</span>
+                <span data-i18n="projectsPage.filterAll">All Work</span>
                 <span class="tabular" data-filter-count="all">${PROJECTS.length}</span>
               </button>
               <button type="button" class="filter-btn" data-filter="client" aria-pressed="false">
-                <span>Client Work</span>
+                <span data-i18n="projectsPage.filterClient">Client Work</span>
                 <span class="tabular" data-filter-count="client">${PROJECTS.filter((p) => p.category === 'client').length}</span>
               </button>
               <button type="button" class="filter-btn" data-filter="product" aria-pressed="false">
-                <span>Personal Products</span>
+                <span data-i18n="projectsPage.filterProduct">Personal Products</span>
                 <span class="tabular" data-filter-count="product">${PROJECTS.filter((p) => p.category === 'product').length}</span>
               </button>
               <button type="button" class="filter-btn" data-filter="development" aria-pressed="false">
-                <span>In Development</span>
+                <span data-i18n="projectsPage.filterDev">In Development</span>
                 <span class="tabular" data-filter-count="development">${PROJECTS.filter((p) => p.category === 'development').length}</span>
               </button>
             </div>
 
             <div class="search-box-wrap">
-              <input type="search" id="projectSearch" class="search-input" placeholder="Search projects or stack..." aria-label="Search projects by title or technology">
+              <input type="search" id="projectSearch" class="search-input" placeholder="Search projects or stack..." data-i18n-placeholder="projectsPage.searchPlaceholder" aria-label="Search projects by title or technology">
               <button type="button" id="clearProjectSearch" class="search-clear-btn" aria-label="Clear search query" hidden>×</button>
             </div>
           </div>
 
           <div class="toolbar-top">
             <div class="stack-bar" role="group" aria-label="Filter projects by technology">
-              <button type="button" class="stack-btn active" data-stack-filter="all" aria-pressed="true">All Stacks</button>
+              <button type="button" class="stack-btn active" data-stack-filter="all" aria-pressed="true" data-i18n="projectsPage.allStacks">All Stacks</button>
               <button type="button" class="stack-btn" data-stack-filter="wordpress" aria-pressed="false">WordPress</button>
               <button type="button" class="stack-btn" data-stack-filter="ecommerce" aria-pressed="false">WooCommerce</button>
               <button type="button" class="stack-btn" data-stack-filter="custom-php" aria-pressed="false">Custom PHP / ACF</button>
@@ -1107,7 +1272,7 @@ ${renderHeader('projects')}
 
             <div style="display: flex; align-items: center; gap: 14px;">
               <p class="meta-line tabular" id="filterResultsText" aria-live="polite">Showing ${PROJECTS.length} of ${PROJECTS.length} projects</p>
-              <button type="button" id="resetProjectFilters" class="btn-link" style="font-size: 0.85rem; background: none; border: none; cursor: pointer;" hidden>Reset filters</button>
+              <button type="button" id="resetProjectFilters" class="btn-link" style="font-size: 0.85rem; background: none; border: none; cursor: pointer;" data-i18n="projectsPage.reset" hidden>Reset filters</button>
             </div>
           </div>
         </div>
@@ -1332,12 +1497,12 @@ ${renderHeader('contact')}
     <section class="page-hero">
       <div class="wrap">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="/index.html">Home</a>
+          <a href="/index.html" data-i18n="nav.home">Home</a>
           <span aria-hidden="true">/</span>
-          <span aria-current="page">Contact</span>
+          <span aria-current="page" data-i18n="nav.contact">Contact</span>
         </nav>
-        <p class="eyebrow">Start a Conversation</p>
-        <h1 class="page-hero-title">Discuss a website build, agency partnership, or role.</h1>
+        <p class="eyebrow" data-i18n="contactPage.eyebrow">Start a Conversation</p>
+        <h1 class="page-hero-title" data-i18n="contactPage.heroTitle">Discuss a website build, agency partnership, or role.</h1>
         <p class="page-hero-lead">
           Based in Lagos, Nigeria (WAT · UTC+1). Available for Nigerian and international clients, recruitment teams, and creative agency collaborations.
         </p>
@@ -1348,8 +1513,8 @@ ${renderHeader('contact')}
       <div class="wrap">
         <div class="contact-layout">
           <div class="reveal">
-            <p class="eyebrow">Direct Channels</p>
-            <h2 class="section-title" style="font-size: clamp(1.55rem, 2.5vw, 2.1rem);">Reach me directly</h2>
+            <p class="eyebrow" data-i18n="contactPage.directEyebrow">Direct Channels</p>
+            <h2 class="section-title" style="font-size: clamp(1.55rem, 2.5vw, 2.1rem);" data-i18n="contactPage.directTitle">Reach me directly</h2>
             <p class="section-lead" style="margin-top: 10px;">
               Prefer a quick chat or sending a brief straight to my inbox? Use any channel below.
             </p>
@@ -1391,7 +1556,7 @@ ${renderHeader('contact')}
 
           <div class="form-card reveal">
             <div id="formContent">
-              <h2 style="font-size: 1.55rem;">Send a Project Inquiry</h2>
+              <h2 style="font-size: 1.55rem;" data-i18n="contactPage.formTitle">Send a Project Inquiry</h2>
               <p style="margin-top: 6px; color: var(--ink-secondary); font-size: 0.95rem;">
                 Share what you are building, your timeline, and I will respond with clear next steps.
               </p>
@@ -1466,7 +1631,7 @@ ${renderHeader('contact')}
                   <a id="fallbackEmail" href="mailto:${esc(SITE_META.email)}" class="btn-secondary">Open in Email App</a>
                 </div>
 
-                <button type="submit" class="btn-primary" id="submitBtn">Send Inquiry ${ARROW_RIGHT_SVG}</button>
+                <button type="submit" class="btn-primary" id="submitBtn"><span data-i18n="contactPage.submit">Send Inquiry</span> ${ARROW_RIGHT_SVG}</button>
               </form>
             </div>
 

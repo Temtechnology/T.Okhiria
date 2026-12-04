@@ -16,6 +16,14 @@ import {
   AI_ECOSYSTEM,
   ENGAGEMENT_JOURNEY
 } from '../src/data/portfolio-data.mjs';
+import {
+  DEFAULT_THEME,
+  DEFAULT_LANG,
+  normalizeTheme,
+  normalizeLang,
+  TRANSLATIONS,
+  translateKey
+} from '../js/i18n.mjs';
 
 test('filterProjects filters by category, stack, and search query accurately', () => {
   const all = filterProjects(PROJECTS, {});
@@ -126,4 +134,23 @@ test('AI ecosystem & engagement journey integrity and selection helpers work cle
   assert.equal(getEngagementStep(ENGAGEMENT_JOURNEY, 99)?.index, 4);
   assert.equal(getEngagementStep(ENGAGEMENT_JOURNEY, -3)?.index, 0);
 });
+
+test('theme & EN/FR i18n helpers default to dark mode + English and preserve full key parity', () => {
+  assert.equal(DEFAULT_THEME, 'dark');
+  assert.equal(DEFAULT_LANG, 'en');
+  assert.equal(normalizeTheme(null), 'dark');
+  assert.equal(normalizeTheme('unknown'), 'dark');
+  assert.equal(normalizeTheme('light'), 'light');
+
+  assert.equal(normalizeLang(undefined), 'en');
+  assert.equal(normalizeLang('fr'), 'fr');
+
+  const enKeys = Object.keys(TRANSLATIONS.en);
+  const frKeys = Object.keys(TRANSLATIONS.fr);
+  assert.deepEqual(frKeys.sort(), enKeys.sort());
+
+  assert.equal(translateKey('fr', 'nav.home'), 'Accueil');
+  assert.equal(translateKey('en', 'nav.home'), 'Home');
+});
+
 

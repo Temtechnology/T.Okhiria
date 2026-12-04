@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +8,18 @@
   <meta name="author" content="Temperate E. Okhiria">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#050a18">
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem('tokhiria-theme') === 'light' ? 'light' : 'dark';
+        var lang = localStorage.getItem('tokhiria-lang') === 'fr' ? 'fr' : 'en';
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.setAttribute('lang', lang);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#ffffff' : '#050a18');
+      } catch (e) {}
+    })();
+  </script>
   <link rel="canonical" href="https://tokhiria.vercel.app/">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050a18'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='-apple-system,sans-serif' font-weight='700' font-size='26' fill='%23ffffff'%3ETO%3C/text%3E%3C/svg%3E">
   <meta property="og:type" content="website">
@@ -21,8 +33,8 @@
   <meta name="twitter:description" content="Temperate Okhiria is a WordPress &amp; Front-End Developer in Lagos engineering custom WordPress themes, Elementor Pro systems, WooCommerce stores, LMS academies, and AI-assisted workflows.">
   <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+<body id="top">
+  <a href="#main-content" class="skip-link" data-i18n="skip.link">Skip to main content</a>
   <div class="scroll-progress" aria-hidden="true">
     <div class="scroll-progress-bar" id="scrollProgressBar"></div>
   </div>
@@ -32,31 +44,211 @@
       <a href="/index.html" class="nav-logo">T. Okhiria</a>
 
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="/index.html" class="nav-link active">Home</a>
-        <a href="/about.html" class="nav-link">About</a>
-        <a href="/services.html" class="nav-link">Services</a>
-        <a href="/projects.html" class="nav-link">Projects</a>
-        <a href="/contact.html" class="nav-link">Contact</a>
+        <a href="/index.html" class="nav-link active" data-i18n="nav.home">Home</a>
+        <a href="/about.html" class="nav-link" data-i18n="nav.about">About</a>
+
+        <div class="nav-dropdown" data-nav-dropdown="services">
+          <div class="nav-dropdown-trigger">
+            <a href="/services.html" class="nav-link" data-i18n="nav.services">Services</a>
+            <button type="button" class="nav-caret-btn" aria-expanded="false" aria-controls="navDropServices" aria-label="Services menu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="nav-dropdown-panel" id="navDropServices" role="region" aria-label="Services submenu">
+            <div class="nav-drop-header">
+              <span class="nav-drop-heading" data-i18n="nav.dropdown.servicesHeading">Specialized Engineering Services</span>
+              <span class="nav-drop-count tabular">06</span>
+            </div>
+            <div class="nav-drop-grid">
+              <a href="/services/business-websites.html" class="nav-drop-item">
+                <span class="nav-drop-index tabular">01</span>
+                <span class="nav-drop-copy">
+                  <span class="nav-drop-title" data-i18n="srv.business-websites">Business Websites</span>
+                  <span class="nav-drop-sub">Complete corporate and service websites built to establish credibility and turn visitors into direct inquiries.</span>
+                </span>
+              </a>
+              <a href="/services/custom-themes.html" class="nav-drop-item">
+                <span class="nav-drop-index tabular">02</span>
+                <span class="nav-drop-copy">
+                  <span class="nav-drop-title" data-i18n="srv.custom-themes">Custom Themes &amp; PHP</span>
+                  <span class="nav-drop-sub">Bespoke PHP templates, Custom Post Types, and ACF workflows for organizations outgrowing generic themes.</span>
+                </span>
+              </a>
+              <a href="/services/elementor-pro.html" class="nav-drop-item">
+                <span class="nav-drop-index tabular">03</span>
+                <span class="nav-drop-copy">
+                  <span class="nav-drop-title" data-i18n="srv.elementor-pro">Elementor Pro Design</span>
+                  <span class="nav-drop-sub">Pixel-accurate, reusable Elementor Pro design systems built with disciplined typography and clean mobile breakpoints.</span>
+                </span>
+              </a>
+              <a href="/services/ecommerce.html" class="nav-drop-item">
+                <span class="nav-drop-index tabular">04</span>
+                <span class="nav-drop-copy">
+                  <span class="nav-drop-title" data-i18n="srv.ecommerce">E-Commerce &amp; WooCommerce</span>
+                  <span class="nav-drop-sub">WooCommerce storefronts engineered for clear product discovery, mobile checkout, and local or global payments.</span>
+                </span>
+              </a>
+              <a href="/services/website-redesign.html" class="nav-drop-item">
+                <span class="nav-drop-index tabular">05</span>
+                <span class="nav-drop-copy">
+                  <span class="nav-drop-title" data-i18n="srv.website-redesign">Redesign &amp; Customization</span>
+                  <span class="nav-drop-sub">Upgrading dated or underperforming sites with stronger visual hierarchy, mobile usability, and safe staging.</span>
+                </span>
+              </a>
+              <a href="/services/lms-academy.html" class="nav-drop-item">
+                <span class="nav-drop-index tabular">06</span>
+                <span class="nav-drop-copy">
+                  <span class="nav-drop-title" data-i18n="srv.lms-academy">LMS &amp; Online Academies</span>
+                  <span class="nav-drop-sub">Structured WordPress learning platforms enabling training providers to publish courses and enroll learners cleanly.</span>
+                </span>
+              </a>
+            </div>
+            <div class="nav-drop-footer">
+              <a href="/services.html" class="nav-drop-all">
+                <span data-i18n="nav.dropdown.servicesAll">Compare all 6 services &amp; tiers</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-dropdown" data-nav-dropdown="projects">
+          <div class="nav-dropdown-trigger">
+            <a href="/projects.html" class="nav-link" data-i18n="nav.projects">Projects</a>
+            <button type="button" class="nav-caret-btn" aria-expanded="false" aria-controls="navDropProjects" aria-label="Projects menu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="nav-dropdown-panel" id="navDropProjects" role="region" aria-label="Projects submenu">
+            <div class="nav-drop-header">
+              <span class="nav-drop-heading" data-i18n="nav.dropdown.projectsHeading">Selected Live Builds &amp; Case Studies</span>
+              <span class="nav-drop-count tabular">09</span>
+            </div>
+            <div class="nav-drop-grid">
+              <a href="/projects/ghsei.html" class="nav-drop-item">
+                <span class="nav-drop-index tabular">01</span>
+                <span class="nav-drop-copy">
+                  <span class="nav-drop-title">Global Help Initiative (GHSEI)</span>
+                  <span class="nav-drop-sub">Nonprofit Website · 2026</span>
+                </span>
+              </a>
+              <a href="/projects/shoziq-connect.html" class="nav-drop-item">
+                <span class="nav-drop-index tabular">02</span>
+                <span class="nav-drop-copy">
+                  <span class="nav-drop-title">Shoziq Connect</span>
+                  <span class="nav-drop-sub">Entertainment Marketplace · 2026</span>
+                </span>
+              </a>
+              <a href="/projects/idea-vector-academy.html" class="nav-drop-item">
+                <span class="nav-drop-index tabular">03</span>
+                <span class="nav-drop-copy">
+                  <span class="nav-drop-title">Idea Vector Academy</span>
+                  <span class="nav-drop-sub">WordPress LMS &amp; Custom Theme · Active Build</span>
+                </span>
+              </a>
+              <a href="/projects/kids-edutab.html" class="nav-drop-item">
+                <span class="nav-drop-index tabular">04</span>
+                <span class="nav-drop-copy">
+                  <span class="nav-drop-title">Kids Edutab</span>
+                  <span class="nav-drop-sub">E-Commerce Website · 2026</span>
+                </span>
+              </a>
+              <a href="/projects/idea-vector-hq.html" class="nav-drop-item">
+                <span class="nav-drop-index tabular">05</span>
+                <span class="nav-drop-copy">
+                  <span class="nav-drop-title">Idea Vector HQ</span>
+                  <span class="nav-drop-sub">Corporate Website · 2026</span>
+                </span>
+              </a>
+              <a href="/projects/temzi.html" class="nav-drop-item">
+                <span class="nav-drop-index tabular">06</span>
+                <span class="nav-drop-copy">
+                  <span class="nav-drop-title">TEMZI</span>
+                  <span class="nav-drop-sub">Social Technology Platform · 2026</span>
+                </span>
+              </a>
+            </div>
+            <div class="nav-drop-footer">
+              <a href="/projects.html" class="nav-drop-all">
+                <span data-i18n="nav.dropdown.projectsAll">Explore all 9 case studies</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="/contact.html" class="nav-link" data-i18n="nav.contact">Contact</a>
       </nav>
 
       <div class="nav-action">
-        <a href="/contact.html" class="nav-cta">Start a Project</a>
+        <div class="lang-switch" role="group" aria-label="Switch language" data-i18n-aria="lang.switchLabel">
+          <button type="button" class="lang-btn active" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="fr" aria-pressed="false">FR</button>
+        </div>
+        <button type="button" class="theme-toggle-btn" id="themeToggle" aria-label="Switch to light mode" aria-pressed="false">
+          <span class="theme-toggle-icons" aria-hidden="true"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+          
+        </button>
+        <a href="/contact.html" class="nav-cta" data-i18n="nav.cta">Start a Project</a>
       </div>
 
-      <button class="nav-hamburger" id="hamburger" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNav">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="nav-mobile-controls">
+        <div class="lang-switch compact" role="group" aria-label="Switch language" data-i18n-aria="lang.switchLabel">
+          <button type="button" class="lang-btn active" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="fr" aria-pressed="false">FR</button>
+        </div>
+        <button type="button" class="theme-toggle-btn" id="mobileThemeToggle" aria-label="Switch to light mode" aria-pressed="false">
+          <span class="theme-toggle-icons" aria-hidden="true"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+          
+        </button>
+        <button class="nav-hamburger" id="hamburger" type="button" aria-label="Toggle navigation menu" data-i18n-aria="nav.menuToggle" aria-expanded="false" aria-controls="mobileNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <div class="mobile-nav-backdrop" id="mobileNavBackdrop" aria-hidden="true"></div>
   <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
-    <a href="/index.html" class="mobile-nav-link active">Home</a>
-    <a href="/about.html" class="mobile-nav-link">About</a>
-    <a href="/services.html" class="mobile-nav-link">Services</a>
-    <a href="/projects.html" class="mobile-nav-link">Projects</a>
-    <a href="/contact.html" class="mobile-nav-link">Contact</a>
-    <a href="/contact.html" class="mobile-nav-cta">Start a Project</a>
+    <a href="/index.html" class="mobile-nav-link active" data-i18n="nav.home">Home</a>
+    <a href="/about.html" class="mobile-nav-link" data-i18n="nav.about">About</a>
+
+    <div class="mobile-nav-group">
+      <div class="mobile-nav-group-row">
+        <a href="/services.html" class="mobile-nav-link" data-i18n="nav.services">Services</a>
+        <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mobileSubServices" aria-label="Expand Services submenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="mobile-sub-list" id="mobileSubServices" hidden>
+        <a href="/services/business-websites.html" class="mobile-sub-link"><span class="tabular">01</span> · <span data-i18n="srv.business-websites">Business Websites</span></a>
+        <a href="/services/custom-themes.html" class="mobile-sub-link"><span class="tabular">02</span> · <span data-i18n="srv.custom-themes">Custom Themes &amp; PHP</span></a>
+        <a href="/services/elementor-pro.html" class="mobile-sub-link"><span class="tabular">03</span> · <span data-i18n="srv.elementor-pro">Elementor Pro Design</span></a>
+        <a href="/services/ecommerce.html" class="mobile-sub-link"><span class="tabular">04</span> · <span data-i18n="srv.ecommerce">E-Commerce &amp; WooCommerce</span></a>
+        <a href="/services/website-redesign.html" class="mobile-sub-link"><span class="tabular">05</span> · <span data-i18n="srv.website-redesign">Redesign &amp; Customization</span></a>
+        <a href="/services/lms-academy.html" class="mobile-sub-link"><span class="tabular">06</span> · <span data-i18n="srv.lms-academy">LMS &amp; Online Academies</span></a>
+      </div>
+    </div>
+
+    <div class="mobile-nav-group">
+      <div class="mobile-nav-group-row">
+        <a href="/projects.html" class="mobile-nav-link" data-i18n="nav.projects">Projects</a>
+        <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mobileSubProjects" aria-label="Expand Projects submenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="mobile-sub-list" id="mobileSubProjects" hidden>
+        <a href="/projects/ghsei.html" class="mobile-sub-link">Global Help Initiative (GHSEI) · <span>Nonprofit Website</span></a>
+        <a href="/projects/shoziq-connect.html" class="mobile-sub-link">Shoziq Connect · <span>Entertainment Marketplace</span></a>
+        <a href="/projects/idea-vector-academy.html" class="mobile-sub-link">Idea Vector Academy · <span>WordPress LMS &amp; Custom Theme</span></a>
+        <a href="/projects/kids-edutab.html" class="mobile-sub-link">Kids Edutab · <span>E-Commerce Website</span></a>
+        <a href="/projects/idea-vector-hq.html" class="mobile-sub-link">Idea Vector HQ · <span>Corporate Website</span></a>
+        <a href="/projects/temzi.html" class="mobile-sub-link">TEMZI · <span>Social Technology Platform</span></a>
+      </div>
+    </div>
+
+    <a href="/contact.html" class="mobile-nav-link" data-i18n="nav.contact">Contact</a>
+    <a href="/contact.html" class="mobile-nav-cta" data-i18n="nav.cta">Start a Project</a>
   </nav>
   <main id="main-content">
     <!-- 1. HERO -->
@@ -64,16 +256,16 @@
       <div class="wrap">
         <div class="hero-split">
           <div class="hero-copy">
-            <p class="eyebrow">WordPress &amp; Front-End Developer · Lagos, Nigeria</p>
-            <h1 class="hero-title" id="hero-heading">Websites engineered for clarity, speed, and real business utility.</h1>
-            <p class="hero-desc">
+            <p class="eyebrow" data-i18n="hero.eyebrow">WordPress &amp; Front-End Developer · Lagos, Nigeria</p>
+            <h1 class="hero-title" id="hero-heading" data-i18n="hero.title">Websites engineered for clarity, speed, and real business utility.</h1>
+            <p class="hero-desc" data-i18n="hero.desc">
               I'm Temperate Okhiria. I design and engineer custom WordPress themes, Elementor Pro systems, WooCommerce storefronts, LMS platforms, and React web applications—combining hand-written code with modern AI-assisted development and automation workflows.
             </p>
             <div class="hero-actions">
-              <a href="/contact.html" class="btn-primary">Start a Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-              <a href="/projects.html" class="btn-secondary">Explore Case Studies</a>
+              <a href="/contact.html" class="btn-primary"><span data-i18n="hero.ctaPrimary">Start a Project</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+              <a href="/projects.html" class="btn-secondary" data-i18n="hero.ctaSecondary">Explore Case Studies</a>
             </div>
-            <p class="hero-audience-note">
+            <p class="hero-audience-note" data-i18n="hero.audience">
               Built for business owners launching credible web platforms, recruiters evaluating practical front-end &amp; WordPress code, and creative agencies seeking a dependable build partner.
             </p>
           </div>
@@ -100,8 +292,8 @@
                     data-token-alt="Isometric 3D technical cutaway illustrating modular WordPress, code, and responsive screen architecture"
                     data-token-detail="Custom PHP templates, Custom Post Types (CPT), and ACF workflows without plugin bloat."
                     data-token-href="/services/custom-themes.html">
-                    <span class="studio-token-code">01 · WordPress</span>
-                    <span class="studio-token-label">Custom Themes</span>
+                    <span class="studio-token-code" data-i18n="hero.token1.code">01 · WordPress</span>
+                    <span class="studio-token-label" data-i18n="hero.token1.label">Custom Themes</span>
                   </button>
                   <button type="button" class="studio-token" aria-pressed="false"
                     data-token-url="tokhiria.studio/workflows/ai-automation"
@@ -109,8 +301,8 @@
                     data-token-alt="3D isometric hardware and pipeline hub representing AI-assisted engineering and workflow automation"
                     data-token-detail="AI-assisted debugging, rapid UI prototyping, and workflow automation with n8n, Make, and Zapier."
                     data-token-href="#ai-automation">
-                    <span class="studio-token-code">02 · AI &amp; Automation</span>
-                    <span class="studio-token-label">Smart Workflows</span>
+                    <span class="studio-token-code" data-i18n="hero.token2.code">02 · AI &amp; Automation</span>
+                    <span class="studio-token-label" data-i18n="hero.token2.label">Smart Workflows</span>
                   </button>
                   <button type="button" class="studio-token" aria-pressed="false"
                     data-token-url="tokhiria.studio/products/shoziq-connect"
@@ -118,14 +310,14 @@
                     data-token-alt="3D illustration of developer Temperate Okhiria working on responsive front-end layouts"
                     data-token-detail="Semantic HTML5, modern CSS3, ES6+ JavaScript, React &amp; Vite interfaces deployed cleanly."
                     data-token-href="/projects/shoziq-connect.html">
-                    <span class="studio-token-code">03 · Front-End</span>
-                    <span class="studio-token-label">React &amp; UI</span>
+                    <span class="studio-token-code" data-i18n="hero.token3.code">03 · Front-End</span>
+                    <span class="studio-token-label" data-i18n="hero.token3.label">React &amp; UI</span>
                   </button>
                 </div>
 
                 <div class="studio-token-caption">
                   <span id="studioTokenCaption">Custom PHP templates, Custom Post Types (CPT), and ACF workflows without plugin bloat.</span>
-                  <a id="studioTokenLink" href="/services/custom-themes.html" class="btn-link" style="color: var(--accent-on-dark);">Explore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+                  <a id="studioTokenLink" href="/services/custom-themes.html" class="btn-link" style="color: var(--accent-on-dark);"><span data-i18n="hero.tokenExplore">Explore</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
                 </div>
               </div>
             </div>
@@ -137,20 +329,20 @@
         <div class="wrap">
           <div class="fact-grid">
             <div class="fact-item">
-              <div class="fact-label">Core Engineering</div>
+              <div class="fact-label" data-i18n="hero.fact1.label">Core Engineering</div>
               <div class="fact-value">WordPress, PHP &amp; ACF</div>
             </div>
             <div class="fact-item">
-              <div class="fact-label">Front-End &amp; Product</div>
+              <div class="fact-label" data-i18n="hero.fact2.label">Front-End &amp; Product</div>
               <div class="fact-value">HTML5 · CSS3 · JS · React</div>
             </div>
             <div class="fact-item">
-              <div class="fact-label">Location &amp; Timezone</div>
+              <div class="fact-label" data-i18n="hero.fact3.label">Location &amp; Timezone</div>
               <div class="fact-value">Lagos, Nigeria (WAT · UTC+1)</div>
             </div>
             <div class="fact-item">
-              <div class="fact-label">Availability</div>
-              <div class="fact-value meta-live">Available for Hire &amp; Projects</div>
+              <div class="fact-label" data-i18n="hero.fact4.label">Availability</div>
+              <div class="fact-value meta-live" data-i18n="hero.fact4.value">Available for Hire &amp; Projects</div>
             </div>
           </div>
         </div>
@@ -162,10 +354,10 @@
       <div class="wrap">
         <div class="section-head-split reveal">
           <div>
-            <p class="eyebrow">Selected Case Studies</p>
-            <h2 class="section-title" id="selected-work-heading">Digital products and client platforms built for real use.</h2>
+            <p class="eyebrow" data-i18n="work.eyebrow">Selected Case Studies</p>
+            <h2 class="section-title" id="selected-work-heading" data-i18n="work.title">Digital products and client platforms built for real use.</h2>
           </div>
-          <a href="/projects.html" class="btn-link">View all 9 case studies <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a href="/projects.html" class="btn-link"><span data-i18n="work.viewAll">View all 9 case studies</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
         </div>
 
         <div class="editorial-projects-list">
@@ -198,8 +390,8 @@
               <p class="editorial-project-summary">Full website for a Nigerian nonprofit organization featuring training programs, CSR initiatives, structured community content, and a custom PHP certificate verification system built from scratch.</p>
               <p class="tech-inline">WordPress · ACF · Custom Post Types · Custom PHP · SSL</p>
               <div class="editorial-project-actions">
-                <a href="/projects/ghsei.html" class="btn-link">Read Case Study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-                <a href="https://globalhelpinitiative.org" target="_blank" rel="noopener noreferrer" class="meta-line">Visit live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                <a href="/projects/ghsei.html" class="btn-link"><span data-i18n="work.readCase">Read Case Study</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+                <a href="https://globalhelpinitiative.org" target="_blank" rel="noopener noreferrer" class="meta-line"><span data-i18n="work.visitLive">Visit live site</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
               </div>
             </div>
           </article>
@@ -231,8 +423,8 @@
               <p class="editorial-project-summary">Platform connecting DJs, musicians, producers, MCs, and venues with clients booking event talent—featuring talent profiles, city-based search, admin approval, and direct WhatsApp booking.</p>
               <p class="tech-inline">React · Vite · Tailwind CSS · Supabase · Capacitor</p>
               <div class="editorial-project-actions">
-                <a href="/projects/shoziq-connect.html" class="btn-link">Read Case Study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-                <a href="https://shoziq.vercel.app" target="_blank" rel="noopener noreferrer" class="meta-line">Visit live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                <a href="/projects/shoziq-connect.html" class="btn-link"><span data-i18n="work.readCase">Read Case Study</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+                <a href="https://shoziq.vercel.app" target="_blank" rel="noopener noreferrer" class="meta-line"><span data-i18n="work.visitLive">Visit live site</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
               </div>
             </div>
           </article>
@@ -264,8 +456,8 @@
               <p class="editorial-project-summary">Online academy platform currently in active staging—combining a bespoke WordPress theme built in PHP with course search, structured topic discovery, corporate training pathways, and clean LMS navigation.</p>
               <p class="tech-inline">WordPress · Custom Theme · PHP · HTML5 / CSS3 · JavaScript · LMS Integration</p>
               <div class="editorial-project-actions">
-                <a href="/projects/idea-vector-academy.html" class="btn-link">Read Case Study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-                <a href="https://dev.ideavectorhq.com/" target="_blank" rel="noopener noreferrer" class="meta-line">Visit live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                <a href="/projects/idea-vector-academy.html" class="btn-link"><span data-i18n="work.readCase">Read Case Study</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+                <a href="https://dev.ideavectorhq.com/" target="_blank" rel="noopener noreferrer" class="meta-line"><span data-i18n="work.visitLive">Visit live site</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
               </div>
             </div>
           </article>
@@ -297,8 +489,8 @@
               <p class="editorial-project-summary">Live WooCommerce storefront for educational tablets and smart learning devices—engineered with organized product categories, promotional flash-deal timers, and smooth mobile checkout.</p>
               <p class="tech-inline">WordPress · WooCommerce · Elementor Pro · Responsive Checkout</p>
               <div class="editorial-project-actions">
-                <a href="/projects/kids-edutab.html" class="btn-link">Read Case Study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-                <a href="https://kidsedutab.com/" target="_blank" rel="noopener noreferrer" class="meta-line">Visit live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                <a href="/projects/kids-edutab.html" class="btn-link"><span data-i18n="work.readCase">Read Case Study</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+                <a href="https://kidsedutab.com/" target="_blank" rel="noopener noreferrer" class="meta-line"><span data-i18n="work.visitLive">Visit live site</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
               </div>
             </div>
           </article>
@@ -330,8 +522,8 @@
               <p class="editorial-project-summary">Live corporate website for Idea Vector Limited structured around Business, Technology, Learning, and Execution—organizing services, ecosystem divisions, and direct client inquiries.</p>
               <p class="tech-inline">WordPress · Elementor Pro · Custom Layout · On-Page SEO</p>
               <div class="editorial-project-actions">
-                <a href="/projects/idea-vector-hq.html" class="btn-link">Read Case Study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-                <a href="https://ideavectorhq.com/" target="_blank" rel="noopener noreferrer" class="meta-line">Visit live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                <a href="/projects/idea-vector-hq.html" class="btn-link"><span data-i18n="work.readCase">Read Case Study</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+                <a href="https://ideavectorhq.com/" target="_blank" rel="noopener noreferrer" class="meta-line"><span data-i18n="work.visitLive">Visit live site</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
               </div>
             </div>
           </article>
@@ -363,8 +555,8 @@
               <p class="editorial-project-summary">African-born social technology platform deployed live on Vercel—bringing together a social feed, chat rooms, interactive games, commerce, and personalized user profiles in a mobile-first web experience.</p>
               <p class="tech-inline">HTML5 · CSS3 · JavaScript · React · Vercel</p>
               <div class="editorial-project-actions">
-                <a href="/projects/temzi.html" class="btn-link">Read Case Study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-                <a href="https://temzi.vercel.app/" target="_blank" rel="noopener noreferrer" class="meta-line">Visit live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                <a href="/projects/temzi.html" class="btn-link"><span data-i18n="work.readCase">Read Case Study</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+                <a href="https://temzi.vercel.app/" target="_blank" rel="noopener noreferrer" class="meta-line"><span data-i18n="work.visitLive">Visit live site</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
               </div>
             </div>
           </article>
@@ -376,9 +568,9 @@
     <section class="section-block section-navy" id="ai-automation" aria-labelledby="ai-ecosystem-heading">
       <div class="wrap">
         <div class="ai-ecosystem-head reveal">
-          <p class="eyebrow">Modern Development Stack</p>
-          <h2 class="section-title" id="ai-ecosystem-heading">AI-Assisted Development &amp; Intelligent Automation</h2>
-          <p class="section-lead" style="margin-top: 16px;">I combine modern AI technologies, development tools and creative problem-solving to build digital solutions, accelerate development workflows and address complex business challenges.</p>
+          <p class="eyebrow" data-i18n="ai.eyebrow">Modern Development Stack</p>
+          <h2 class="section-title" id="ai-ecosystem-heading" data-i18n="ai.heading">AI-Assisted Development &amp; Intelligent Automation</h2>
+          <p class="section-lead" style="margin-top: 16px;" data-i18n="ai.supporting">I combine modern AI technologies, development tools and creative problem-solving to build digital solutions, accelerate development workflows and address complex business challenges.</p>
         </div>
 
         <div class="ai-ecosystem-stage">
@@ -388,8 +580,8 @@
                 <img src="/src/assets/images/tech_automation_hub_3d_1796389563734.jpg" alt="3D isometric illustration of an intelligent development and automation pipeline hub" width="960" height="540" referrerpolicy="no-referrer">
               </div>
               <div class="ecosystem-hub-summary">
-                <h3>Human-led engineering, amplified by modern AI workflows</h3>
-                <p>
+                <h3 data-i18n="ai.hubTitle">Human-led engineering, amplified by modern AI workflows</h3>
+                <p data-i18n="ai.hubDesc">
                   Select or hover any platform below to inspect how it fits into my research, architecture, prototyping, and automation workflow.
                 </p>
               </div>
@@ -398,7 +590,7 @@
             <div class="ecosystem-clusters">
               
               <div class="ecosystem-cluster-row">
-                <div class="ecosystem-cluster-label">AI Development &amp; Coding</div>
+                <div class="ecosystem-cluster-label" data-i18n="ai.group.development">AI Development &amp; Coding</div>
                 <div class="ecosystem-nodes-row" role="group" aria-label="AI Development &amp; Coding tools">
                   
                   <button type="button"
@@ -460,7 +652,7 @@
                 </div>
               </div>
               <div class="ecosystem-cluster-row">
-                <div class="ecosystem-cluster-label">AI-Powered Design &amp; Prototyping</div>
+                <div class="ecosystem-cluster-label" data-i18n="ai.group.design">AI-Powered Design &amp; Prototyping</div>
                 <div class="ecosystem-nodes-row" role="group" aria-label="AI-Powered Design &amp; Prototyping tools">
                   
                   <button type="button"
@@ -508,7 +700,7 @@
                 </div>
               </div>
               <div class="ecosystem-cluster-row">
-                <div class="ecosystem-cluster-label">Automation &amp; Workflow Intelligence</div>
+                <div class="ecosystem-cluster-label" data-i18n="ai.group.automation">Automation &amp; Workflow Intelligence</div>
                 <div class="ecosystem-nodes-row" role="group" aria-label="Automation &amp; Workflow Intelligence tools">
                   
                   <button type="button"
@@ -572,21 +764,21 @@
 
               <div class="inspector-specs" style="margin-top: 22px;">
                 <div class="inspector-spec-row">
-                  <div class="inspector-spec-label">What it is used for</div>
+                  <div class="inspector-spec-label" data-i18n="ai.inspector.usedFor">What it is used for</div>
                   <p class="inspector-spec-text" id="inspectorUsedFor">Architectural reasoning, structured PHP/JavaScript refactoring, and complex debugging.</p>
                 </div>
                 <div class="inspector-spec-row">
-                  <div class="inspector-spec-label">How it fits into my workflow</div>
+                  <div class="inspector-spec-label" data-i18n="ai.inspector.workflowFit">How it fits into my workflow</div>
                   <p class="inspector-spec-text" id="inspectorWorkflow">Used alongside my editor to trace edge cases in custom WordPress hooks, ACF data structures, and front-end state logic before final review.</p>
                 </div>
                 <div class="inspector-spec-row">
-                  <div class="inspector-spec-label">Problem it helps solve</div>
+                  <div class="inspector-spec-label" data-i18n="ai.inspector.problemSolved">Problem it helps solve</div>
                   <p class="inspector-spec-text" id="inspectorProblem">Eliminates hours of trial-and-error on unfamiliar APIs and tightens code reliability without introducing unnecessary dependencies.</p>
                 </div>
               </div>
             </div>
 
-            <p class="inspector-hint">
+            <p class="inspector-hint" data-i18n="ai.inspector.hint">
               Hover, focus, or tap any logo on the left to inspect its specific role in production work.
             </p>
           </aside>
@@ -596,31 +788,31 @@
           
           <div class="ai-cap-col">
             <span class="ai-cap-index tabular">01.</span>
-            <h3 class="ai-cap-title">AI-Assisted Development</h3>
-            <p class="ai-cap-sub">Engineering speed backed by real code comprehension</p>
+            <h3 class="ai-cap-title" data-i18n="ai.cap1.title">AI-Assisted Development</h3>
+            <p class="ai-cap-sub" data-i18n="ai.cap1.sub">Engineering speed backed by real code comprehension</p>
             <ul class="ai-cap-list">
               <li>Code research and debugging</li><li>Frontend development</li><li>Backend development assistance</li><li>WordPress customisation</li><li>Custom functionality and integrations</li><li>Technical problem-solving</li>
             </ul>
           </div>
           <div class="ai-cap-col">
             <span class="ai-cap-index tabular">02.</span>
-            <h3 class="ai-cap-title">AI-Assisted Design</h3>
-            <p class="ai-cap-sub">Rapid layout exploration refined with human restraint</p>
+            <h3 class="ai-cap-title" data-i18n="ai.cap2.title">AI-Assisted Design</h3>
+            <p class="ai-cap-sub" data-i18n="ai.cap2.sub">Rapid layout exploration refined with human restraint</p>
             <ul class="ai-cap-list">
               <li>Interface exploration</li><li>Website prototyping</li><li>Design iteration</li><li>Visual development</li><li>UI improvement</li>
             </ul>
           </div>
           <div class="ai-cap-col">
             <span class="ai-cap-index tabular">03.</span>
-            <h3 class="ai-cap-title">Automation &amp; Business Solutions</h3>
-            <p class="ai-cap-sub">Connecting forms, tools, and operational steps cleanly</p>
+            <h3 class="ai-cap-title" data-i18n="ai.cap3.title">Automation &amp; Business Solutions</h3>
+            <p class="ai-cap-sub" data-i18n="ai.cap3.sub">Connecting forms, tools, and operational steps cleanly</p>
             <ul class="ai-cap-list">
               <li>Workflow automation</li><li>Repetitive task reduction</li><li>Business process improvement</li><li>Intelligent integrations</li><li>Productivity solutions</li>
             </ul>
           </div>
         </div>
 
-        <p class="ai-closing-quote reveal">“Technology is only as powerful as the problems it helps solve. I bring together development expertise, AI-assisted workflows and creative thinking to build solutions that make businesses work better.”</p>
+        <p class="ai-closing-quote reveal" data-i18n="ai.closing">“Technology is only as powerful as the problems it helps solve. I bring together development expertise, AI-assisted workflows and creative thinking to build solutions that make businesses work better.”</p>
       </div>
     </section>
 
@@ -629,16 +821,16 @@
       <div class="wrap">
         <div class="services-stage-grid">
           <div class="services-visual-sticky reveal">
-            <p class="eyebrow">Services</p>
-            <h2 class="section-title" id="services-preview-heading">Six focused ways I build for businesses and teams.</h2>
-            <p class="section-lead">
+            <p class="eyebrow" data-i18n="services.eyebrow">Services</p>
+            <h2 class="section-title" id="services-preview-heading" data-i18n="services.title">Six focused ways I build for businesses and teams.</h2>
+            <p class="section-lead" data-i18n="services.lead">
               Every service opens a dedicated specification page covering the problems solved, deliverables, technology stack, and relevant real-world builds.
             </p>
             <div class="studio-illustration-frame">
               <img src="/src/assets/images/craft_process_3d_1796388094567.jpg" alt="3D illustration depicting wireframe blueprint evolving into a finished responsive website" referrerpolicy="no-referrer">
             </div>
             <div>
-              <a href="/services.html" class="btn-secondary">Compare All Services &amp; Tiers <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+              <a href="/services.html" class="btn-secondary"><span data-i18n="services.compareCta">Compare All Services &amp; Tiers</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
             </div>
           </div>
 
@@ -702,10 +894,10 @@
       <div class="wrap">
         <div class="section-head-split reveal">
           <div>
-            <p class="eyebrow">How to Work With Me</p>
-            <h2 class="section-title" id="work-with-me-heading">Five clear steps from exploring work to starting your build.</h2>
+            <p class="eyebrow" data-i18n="journey.eyebrow">How to Work With Me</p>
+            <h2 class="section-title" id="work-with-me-heading" data-i18n="journey.title">Five clear steps from exploring work to starting your build.</h2>
           </div>
-          <a href="/contact.html" class="btn-primary">Start a Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a href="/contact.html" class="btn-primary"><span data-i18n="nav.cta">Start a Project</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
         </div>
 
         <div class="journey-layout">
@@ -814,8 +1006,8 @@
 
               <div class="journey-stage-footer">
                 <div style="display: flex; gap: 8px;">
-                  <button type="button" id="journeyPrevBtn" class="btn-ghost-dark" style="min-height: 38px; padding: 6px 14px; font-size: 0.84rem;" aria-label="Previous step">Previous</button>
-                  <button type="button" id="journeyNextBtn" class="btn-ghost-dark" style="min-height: 38px; padding: 6px 14px; font-size: 0.84rem;" aria-label="Next step">Next Step</button>
+                  <button type="button" id="journeyPrevBtn" class="btn-ghost-dark" style="min-height: 38px; padding: 6px 14px; font-size: 0.84rem;" aria-label="Previous step" data-i18n="journey.prev">Previous</button>
+                  <button type="button" id="journeyNextBtn" class="btn-ghost-dark" style="min-height: 38px; padding: 6px 14px; font-size: 0.84rem;" aria-label="Next step" data-i18n="journey.next">Next Step</button>
                 </div>
                 <a href="/projects.html" id="journeyStageCta" class="btn-link" style="color: var(--accent-on-dark);">
                   <span data-cta-text>Browse All Projects</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -832,33 +1024,33 @@
       <div class="wrap">
         <div class="section-head-split reveal">
           <div>
-            <p class="eyebrow">Collaboration</p>
-            <h2 class="section-title" id="audiences-heading">Built for business owners, hiring teams, and agency partners.</h2>
+            <p class="eyebrow" data-i18n="collab.eyebrow">Collaboration</p>
+            <h2 class="section-title" id="audiences-heading" data-i18n="collab.title">Built for business owners, hiring teams, and agency partners.</h2>
           </div>
-          <a href="/about.html" class="btn-link">More about my background <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a href="/about.html" class="btn-link"><span data-i18n="collab.moreLink">More about my background</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
         </div>
 
         <div class="audiences-strip reveal">
           <div class="audience-column">
-            <span class="audience-index tabular">01 · Business Owners</span>
-            <h3 class="audience-title">End-to-end delivery without guesswork</h3>
-            <p class="audience-desc">
+            <span class="audience-index tabular" data-i18n="collab.col1.eyebrow">01 · Business Owners</span>
+            <h3 class="audience-title" data-i18n="collab.col1.title">End-to-end delivery without guesswork</h3>
+            <p class="audience-desc" data-i18n="collab.col1.desc">
               From structuring your pages to local XAMPP staging, WooCommerce payments, SSL setup, business email configuration, and team handover.
             </p>
           </div>
 
           <div class="audience-column">
-            <span class="audience-index tabular">02 · Recruiters &amp; Employers</span>
-            <h3 class="audience-title">Production habits proven in live code</h3>
-            <p class="audience-desc">
+            <span class="audience-index tabular" data-i18n="collab.col2.eyebrow">02 · Recruiters &amp; Employers</span>
+            <h3 class="audience-title" data-i18n="collab.col2.title">Production habits proven in live code</h3>
+            <p class="audience-desc" data-i18n="collab.col2.desc">
               Practical experience spanning custom WordPress PHP themes, ACF, CPT, semantic HTML5, modern CSS3, JavaScript, React, and AI-assisted workflows.
             </p>
           </div>
 
           <div class="audience-column">
-            <span class="audience-index tabular">03 · Creative &amp; Tech Agencies</span>
-            <h3 class="audience-title">Dependable execution on schedule</h3>
-            <p class="audience-desc">
+            <span class="audience-index tabular" data-i18n="collab.col3.eyebrow">03 · Creative &amp; Tech Agencies</span>
+            <h3 class="audience-title" data-i18n="collab.col3.title">Dependable execution on schedule</h3>
+            <p class="audience-desc" data-i18n="collab.col3.desc">
               Clean translation of Figma designs into responsive Elementor Pro design systems, bespoke PHP templates, or modular front-end builds.
             </p>
           </div>
@@ -870,15 +1062,15 @@
     <div class="wrap">
       <div class="cta-band-inner reveal">
         <div>
-          <p class="eyebrow" style="color: var(--accent-on-dark);">Start a Conversation</p>
-          <h2 class="section-title">Ready to build or upgrade your website?</h2>
-          <p class="section-lead" style="margin-top: 12px; color: var(--ink-on-dark-muted);">
+          <p class="eyebrow" style="color: var(--accent-on-dark);" data-i18n="cta.eyebrow">Start a Conversation</p>
+          <h2 class="section-title" data-i18n="cta.title">Ready to build or upgrade your website?</h2>
+          <p class="section-lead" style="margin-top: 12px; color: var(--ink-on-dark-muted);" data-i18n="cta.lead">
             Whether you need a custom WordPress build, an e-commerce storefront, front-end engineering, or workflow automation support, let’s discuss your requirements.
           </p>
         </div>
         <div class="cta-banner-actions">
-          <a href="/contact.html" class="btn-primary">Start a Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-          <a href="https://wa.me/2348035498494" target="_blank" rel="noopener noreferrer" class="btn-ghost-dark">Message on WhatsApp</a>
+          <a href="/contact.html" class="btn-primary"><span data-i18n="cta.primary">Start a Project</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a href="https://wa.me/2348035498494" target="_blank" rel="noopener noreferrer" class="btn-ghost-dark" data-i18n="cta.whatsapp">Message on WhatsApp</a>
         </div>
       </div>
     </div>
@@ -886,20 +1078,72 @@
   </main>
 <footer class="site-footer">
     <div class="wrap">
-      <div class="footer-inner">
-        <div>
+      <div class="footer-grid">
+        <div class="footer-brand-col">
           <a href="/index.html" class="nav-logo">T. Okhiria</a>
-          <p class="footer-copy">© 2026 Temperate E. Okhiria · WordPress Designer &amp; Front-End Developer · Lagos, Nigeria</p>
+          <p class="footer-bio" data-i18n="footer.bio">
+            WordPress Designer &amp; Front-End Developer in Lagos engineering custom themes, WooCommerce storefronts, LMS academies, and AI-assisted web solutions.
+          </p>
+          <p class="footer-availability" data-i18n="footer.availability">Available for Projects &amp; Roles · WAT (UTC+1)</p>
         </div>
-        <div class="footer-links">
-          <a href="/about.html" class="footer-link">About</a>
-          <a href="/services.html" class="footer-link">Services</a>
-          <a href="/projects.html" class="footer-link">Projects</a>
-          <a href="/contact.html" class="footer-link">Contact</a>
-          <a href="https://github.com/TemTechnology" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
-          <a href="https://www.linkedin.com/in/temperate-okhiria-bb332926b/" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
-          <a href="https://wa.me/2348035498494" target="_blank" rel="noopener noreferrer" class="footer-link">WhatsApp</a>
+
+        <div class="footer-col">
+          <h3 class="footer-col-title" data-i18n="footer.colNav">Navigation</h3>
+          <ul class="footer-col-list">
+            <li><a href="/index.html" class="footer-link" data-i18n="nav.home">Home</a></li>
+            <li><a href="/about.html" class="footer-link" data-i18n="nav.about">About</a></li>
+            <li><a href="/services.html" class="footer-link" data-i18n="nav.services">Services</a></li>
+            <li><a href="/projects.html" class="footer-link" data-i18n="nav.projects">Projects</a></li>
+            <li><a href="/contact.html" class="footer-link" data-i18n="nav.contact">Contact</a></li>
+          </ul>
         </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col-title" data-i18n="footer.colServices">Core Services</h3>
+          <ul class="footer-col-list">
+            <li><a href="/services/business-websites.html" class="footer-link" data-i18n="srv.business-websites">Business Websites</a></li>
+            <li><a href="/services/custom-themes.html" class="footer-link" data-i18n="srv.custom-themes">Custom Themes &amp; PHP</a></li>
+            <li><a href="/services/elementor-pro.html" class="footer-link" data-i18n="srv.elementor-pro">Elementor Pro Design</a></li>
+            <li><a href="/services/ecommerce.html" class="footer-link" data-i18n="srv.ecommerce">E-Commerce &amp; WooCommerce</a></li>
+            <li><a href="/services/website-redesign.html" class="footer-link" data-i18n="srv.website-redesign">Redesign &amp; Customization</a></li>
+            <li><a href="/services/lms-academy.html" class="footer-link" data-i18n="srv.lms-academy">LMS &amp; Online Academies</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col-title" data-i18n="footer.colConnect">Direct Connect &amp; Preferences</h3>
+          <ul class="footer-col-list">
+            <li><a href="https://wa.me/2348035498494" target="_blank" rel="noopener noreferrer" class="footer-link">WhatsApp · +234 803 549 8494</a></li>
+            <li><a href="mailto:otemperate@gmail.com" class="footer-link">otemperate@gmail.com</a></li>
+            <li><a href="https://github.com/TemTechnology" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub · TemTechnology</a></li>
+            <li><a href="https://www.linkedin.com/in/temperate-okhiria-bb332926b/" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a></li>
+          </ul>
+
+          <div class="footer-prefs">
+            <div class="footer-pref-item">
+              <span class="footer-pref-label" data-i18n="footer.themeHeading">Theme</span>
+              <button type="button" class="theme-toggle-btn with-label" id="footerThemeToggle" aria-label="Switch to light mode" aria-pressed="false">
+          <span class="theme-toggle-icons" aria-hidden="true"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+          <span class="theme-toggle-text" data-theme-label>Dark</span>
+        </button>
+            </div>
+            <div class="footer-pref-item">
+              <span class="footer-pref-label" data-i18n="footer.langHeading">Language</span>
+              <div class="lang-switch" role="group" aria-label="Switch language" data-i18n-aria="lang.switchLabel">
+          <button type="button" class="lang-btn active" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="fr" aria-pressed="false">FR</button>
+        </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy" data-i18n="footer.copyright">© 2026 Temperate E. Okhiria · Built in Lagos, Nigeria</p>
+        <a href="#top" class="footer-back-top">
+          <span data-i18n="footer.backToTop">Back to top</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+        </a>
       </div>
     </div>
   </footer>

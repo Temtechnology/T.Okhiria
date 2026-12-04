@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +8,18 @@
   <meta name="author" content="Temperate E. Okhiria">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#050a18">
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem('tokhiria-theme') === 'light' ? 'light' : 'dark';
+        var lang = localStorage.getItem('tokhiria-lang') === 'fr' ? 'fr' : 'en';
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.setAttribute('lang', lang);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#ffffff' : '#050a18');
+      } catch (e) {}
+    })();
+  </script>
   <link rel="canonical" href="https://tokhiria.vercel.app/projects.html">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050a18'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='-apple-system,sans-serif' font-weight='700' font-size='26' fill='%23ffffff'%3ETO%3C/text%3E%3C/svg%3E">
   <meta property="og:type" content="website">
@@ -21,8 +33,8 @@
   <meta name="twitter:description" content="Explore authentic client builds, personal products, and active WordPress and React projects by Temperate Okhiria. Open any project for its full case study.">
   <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+<body id="top">
+  <a href="#main-content" class="skip-link" data-i18n="skip.link">Skip to main content</a>
   <div class="scroll-progress" aria-hidden="true">
     <div class="scroll-progress-bar" id="scrollProgressBar"></div>
   </div>
@@ -32,42 +44,222 @@
       <a href="/index.html" class="nav-logo">T. Okhiria</a>
 
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="/index.html" class="nav-link">Home</a>
-        <a href="/about.html" class="nav-link">About</a>
-        <a href="/services.html" class="nav-link">Services</a>
-        <a href="/projects.html" class="nav-link active">Projects</a>
-        <a href="/contact.html" class="nav-link">Contact</a>
+        <a href="/index.html" class="nav-link" data-i18n="nav.home">Home</a>
+        <a href="/about.html" class="nav-link" data-i18n="nav.about">About</a>
+
+        <div class="nav-dropdown" data-nav-dropdown="services">
+          <div class="nav-dropdown-trigger">
+            <a href="/services.html" class="nav-link" data-i18n="nav.services">Services</a>
+            <button type="button" class="nav-caret-btn" aria-expanded="false" aria-controls="navDropServices" aria-label="Services menu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="nav-dropdown-panel" id="navDropServices" role="region" aria-label="Services submenu">
+            <div class="nav-drop-header">
+              <span class="nav-drop-heading" data-i18n="nav.dropdown.servicesHeading">Specialized Engineering Services</span>
+              <span class="nav-drop-count tabular">06</span>
+            </div>
+            <div class="nav-drop-grid">
+              <a href="/services/business-websites.html" class="nav-drop-item">
+                <span class="nav-drop-index tabular">01</span>
+                <span class="nav-drop-copy">
+                  <span class="nav-drop-title" data-i18n="srv.business-websites">Business Websites</span>
+                  <span class="nav-drop-sub">Complete corporate and service websites built to establish credibility and turn visitors into direct inquiries.</span>
+                </span>
+              </a>
+              <a href="/services/custom-themes.html" class="nav-drop-item">
+                <span class="nav-drop-index tabular">02</span>
+                <span class="nav-drop-copy">
+                  <span class="nav-drop-title" data-i18n="srv.custom-themes">Custom Themes &amp; PHP</span>
+                  <span class="nav-drop-sub">Bespoke PHP templates, Custom Post Types, and ACF workflows for organizations outgrowing generic themes.</span>
+                </span>
+              </a>
+              <a href="/services/elementor-pro.html" class="nav-drop-item">
+                <span class="nav-drop-index tabular">03</span>
+                <span class="nav-drop-copy">
+                  <span class="nav-drop-title" data-i18n="srv.elementor-pro">Elementor Pro Design</span>
+                  <span class="nav-drop-sub">Pixel-accurate, reusable Elementor Pro design systems built with disciplined typography and clean mobile breakpoints.</span>
+                </span>
+              </a>
+              <a href="/services/ecommerce.html" class="nav-drop-item">
+                <span class="nav-drop-index tabular">04</span>
+                <span class="nav-drop-copy">
+                  <span class="nav-drop-title" data-i18n="srv.ecommerce">E-Commerce &amp; WooCommerce</span>
+                  <span class="nav-drop-sub">WooCommerce storefronts engineered for clear product discovery, mobile checkout, and local or global payments.</span>
+                </span>
+              </a>
+              <a href="/services/website-redesign.html" class="nav-drop-item">
+                <span class="nav-drop-index tabular">05</span>
+                <span class="nav-drop-copy">
+                  <span class="nav-drop-title" data-i18n="srv.website-redesign">Redesign &amp; Customization</span>
+                  <span class="nav-drop-sub">Upgrading dated or underperforming sites with stronger visual hierarchy, mobile usability, and safe staging.</span>
+                </span>
+              </a>
+              <a href="/services/lms-academy.html" class="nav-drop-item">
+                <span class="nav-drop-index tabular">06</span>
+                <span class="nav-drop-copy">
+                  <span class="nav-drop-title" data-i18n="srv.lms-academy">LMS &amp; Online Academies</span>
+                  <span class="nav-drop-sub">Structured WordPress learning platforms enabling training providers to publish courses and enroll learners cleanly.</span>
+                </span>
+              </a>
+            </div>
+            <div class="nav-drop-footer">
+              <a href="/services.html" class="nav-drop-all">
+                <span data-i18n="nav.dropdown.servicesAll">Compare all 6 services &amp; tiers</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-dropdown" data-nav-dropdown="projects">
+          <div class="nav-dropdown-trigger">
+            <a href="/projects.html" class="nav-link active" data-i18n="nav.projects">Projects</a>
+            <button type="button" class="nav-caret-btn" aria-expanded="false" aria-controls="navDropProjects" aria-label="Projects menu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="nav-dropdown-panel" id="navDropProjects" role="region" aria-label="Projects submenu">
+            <div class="nav-drop-header">
+              <span class="nav-drop-heading" data-i18n="nav.dropdown.projectsHeading">Selected Live Builds &amp; Case Studies</span>
+              <span class="nav-drop-count tabular">09</span>
+            </div>
+            <div class="nav-drop-grid">
+              <a href="/projects/ghsei.html" class="nav-drop-item">
+                <span class="nav-drop-index tabular">01</span>
+                <span class="nav-drop-copy">
+                  <span class="nav-drop-title">Global Help Initiative (GHSEI)</span>
+                  <span class="nav-drop-sub">Nonprofit Website · 2026</span>
+                </span>
+              </a>
+              <a href="/projects/shoziq-connect.html" class="nav-drop-item">
+                <span class="nav-drop-index tabular">02</span>
+                <span class="nav-drop-copy">
+                  <span class="nav-drop-title">Shoziq Connect</span>
+                  <span class="nav-drop-sub">Entertainment Marketplace · 2026</span>
+                </span>
+              </a>
+              <a href="/projects/idea-vector-academy.html" class="nav-drop-item">
+                <span class="nav-drop-index tabular">03</span>
+                <span class="nav-drop-copy">
+                  <span class="nav-drop-title">Idea Vector Academy</span>
+                  <span class="nav-drop-sub">WordPress LMS &amp; Custom Theme · Active Build</span>
+                </span>
+              </a>
+              <a href="/projects/kids-edutab.html" class="nav-drop-item">
+                <span class="nav-drop-index tabular">04</span>
+                <span class="nav-drop-copy">
+                  <span class="nav-drop-title">Kids Edutab</span>
+                  <span class="nav-drop-sub">E-Commerce Website · 2026</span>
+                </span>
+              </a>
+              <a href="/projects/idea-vector-hq.html" class="nav-drop-item">
+                <span class="nav-drop-index tabular">05</span>
+                <span class="nav-drop-copy">
+                  <span class="nav-drop-title">Idea Vector HQ</span>
+                  <span class="nav-drop-sub">Corporate Website · 2026</span>
+                </span>
+              </a>
+              <a href="/projects/temzi.html" class="nav-drop-item">
+                <span class="nav-drop-index tabular">06</span>
+                <span class="nav-drop-copy">
+                  <span class="nav-drop-title">TEMZI</span>
+                  <span class="nav-drop-sub">Social Technology Platform · 2026</span>
+                </span>
+              </a>
+            </div>
+            <div class="nav-drop-footer">
+              <a href="/projects.html" class="nav-drop-all">
+                <span data-i18n="nav.dropdown.projectsAll">Explore all 9 case studies</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="/contact.html" class="nav-link" data-i18n="nav.contact">Contact</a>
       </nav>
 
       <div class="nav-action">
-        <a href="/contact.html" class="nav-cta">Start a Project</a>
+        <div class="lang-switch" role="group" aria-label="Switch language" data-i18n-aria="lang.switchLabel">
+          <button type="button" class="lang-btn active" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="fr" aria-pressed="false">FR</button>
+        </div>
+        <button type="button" class="theme-toggle-btn" id="themeToggle" aria-label="Switch to light mode" aria-pressed="false">
+          <span class="theme-toggle-icons" aria-hidden="true"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+          
+        </button>
+        <a href="/contact.html" class="nav-cta" data-i18n="nav.cta">Start a Project</a>
       </div>
 
-      <button class="nav-hamburger" id="hamburger" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNav">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="nav-mobile-controls">
+        <div class="lang-switch compact" role="group" aria-label="Switch language" data-i18n-aria="lang.switchLabel">
+          <button type="button" class="lang-btn active" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="fr" aria-pressed="false">FR</button>
+        </div>
+        <button type="button" class="theme-toggle-btn" id="mobileThemeToggle" aria-label="Switch to light mode" aria-pressed="false">
+          <span class="theme-toggle-icons" aria-hidden="true"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+          
+        </button>
+        <button class="nav-hamburger" id="hamburger" type="button" aria-label="Toggle navigation menu" data-i18n-aria="nav.menuToggle" aria-expanded="false" aria-controls="mobileNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <div class="mobile-nav-backdrop" id="mobileNavBackdrop" aria-hidden="true"></div>
   <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
-    <a href="/index.html" class="mobile-nav-link">Home</a>
-    <a href="/about.html" class="mobile-nav-link">About</a>
-    <a href="/services.html" class="mobile-nav-link">Services</a>
-    <a href="/projects.html" class="mobile-nav-link active">Projects</a>
-    <a href="/contact.html" class="mobile-nav-link">Contact</a>
-    <a href="/contact.html" class="mobile-nav-cta">Start a Project</a>
+    <a href="/index.html" class="mobile-nav-link" data-i18n="nav.home">Home</a>
+    <a href="/about.html" class="mobile-nav-link" data-i18n="nav.about">About</a>
+
+    <div class="mobile-nav-group">
+      <div class="mobile-nav-group-row">
+        <a href="/services.html" class="mobile-nav-link" data-i18n="nav.services">Services</a>
+        <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mobileSubServices" aria-label="Expand Services submenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="mobile-sub-list" id="mobileSubServices" hidden>
+        <a href="/services/business-websites.html" class="mobile-sub-link"><span class="tabular">01</span> · <span data-i18n="srv.business-websites">Business Websites</span></a>
+        <a href="/services/custom-themes.html" class="mobile-sub-link"><span class="tabular">02</span> · <span data-i18n="srv.custom-themes">Custom Themes &amp; PHP</span></a>
+        <a href="/services/elementor-pro.html" class="mobile-sub-link"><span class="tabular">03</span> · <span data-i18n="srv.elementor-pro">Elementor Pro Design</span></a>
+        <a href="/services/ecommerce.html" class="mobile-sub-link"><span class="tabular">04</span> · <span data-i18n="srv.ecommerce">E-Commerce &amp; WooCommerce</span></a>
+        <a href="/services/website-redesign.html" class="mobile-sub-link"><span class="tabular">05</span> · <span data-i18n="srv.website-redesign">Redesign &amp; Customization</span></a>
+        <a href="/services/lms-academy.html" class="mobile-sub-link"><span class="tabular">06</span> · <span data-i18n="srv.lms-academy">LMS &amp; Online Academies</span></a>
+      </div>
+    </div>
+
+    <div class="mobile-nav-group">
+      <div class="mobile-nav-group-row">
+        <a href="/projects.html" class="mobile-nav-link active" data-i18n="nav.projects">Projects</a>
+        <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mobileSubProjects" aria-label="Expand Projects submenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="mobile-sub-list" id="mobileSubProjects" hidden>
+        <a href="/projects/ghsei.html" class="mobile-sub-link">Global Help Initiative (GHSEI) · <span>Nonprofit Website</span></a>
+        <a href="/projects/shoziq-connect.html" class="mobile-sub-link">Shoziq Connect · <span>Entertainment Marketplace</span></a>
+        <a href="/projects/idea-vector-academy.html" class="mobile-sub-link">Idea Vector Academy · <span>WordPress LMS &amp; Custom Theme</span></a>
+        <a href="/projects/kids-edutab.html" class="mobile-sub-link">Kids Edutab · <span>E-Commerce Website</span></a>
+        <a href="/projects/idea-vector-hq.html" class="mobile-sub-link">Idea Vector HQ · <span>Corporate Website</span></a>
+        <a href="/projects/temzi.html" class="mobile-sub-link">TEMZI · <span>Social Technology Platform</span></a>
+      </div>
+    </div>
+
+    <a href="/contact.html" class="mobile-nav-link" data-i18n="nav.contact">Contact</a>
+    <a href="/contact.html" class="mobile-nav-cta" data-i18n="nav.cta">Start a Project</a>
   </nav>
   <main id="main-content">
     <section class="page-hero">
       <div class="wrap">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="/index.html">Home</a>
+          <a href="/index.html" data-i18n="nav.home">Home</a>
           <span aria-hidden="true">/</span>
-          <span aria-current="page">Projects</span>
+          <span aria-current="page" data-i18n="nav.projects">Projects</span>
         </nav>
-        <p class="eyebrow">Portfolio Archive</p>
-        <h1 class="page-hero-title">Client builds, personal products, and active engineering work.</h1>
+        <p class="eyebrow" data-i18n="projectsPage.eyebrow">Portfolio Archive</p>
+        <h1 class="page-hero-title" data-i18n="projectsPage.heroTitle">Client builds, personal products, and active engineering work.</h1>
         <p class="page-hero-lead">
           Every entry opens its own dedicated case study detailing the background, problem solved, my role, technologies, build process, visuals, and real outcome.
         </p>
@@ -80,32 +272,32 @@
           <div class="toolbar-top">
             <div class="segmented-group" role="group" aria-label="Filter projects by status">
               <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">
-                <span>All Work</span>
+                <span data-i18n="projectsPage.filterAll">All Work</span>
                 <span class="tabular" data-filter-count="all">9</span>
               </button>
               <button type="button" class="filter-btn" data-filter="client" aria-pressed="false">
-                <span>Client Work</span>
+                <span data-i18n="projectsPage.filterClient">Client Work</span>
                 <span class="tabular" data-filter-count="client">5</span>
               </button>
               <button type="button" class="filter-btn" data-filter="product" aria-pressed="false">
-                <span>Personal Products</span>
+                <span data-i18n="projectsPage.filterProduct">Personal Products</span>
                 <span class="tabular" data-filter-count="product">3</span>
               </button>
               <button type="button" class="filter-btn" data-filter="development" aria-pressed="false">
-                <span>In Development</span>
+                <span data-i18n="projectsPage.filterDev">In Development</span>
                 <span class="tabular" data-filter-count="development">1</span>
               </button>
             </div>
 
             <div class="search-box-wrap">
-              <input type="search" id="projectSearch" class="search-input" placeholder="Search projects or stack..." aria-label="Search projects by title or technology">
+              <input type="search" id="projectSearch" class="search-input" placeholder="Search projects or stack..." data-i18n-placeholder="projectsPage.searchPlaceholder" aria-label="Search projects by title or technology">
               <button type="button" id="clearProjectSearch" class="search-clear-btn" aria-label="Clear search query" hidden>×</button>
             </div>
           </div>
 
           <div class="toolbar-top">
             <div class="stack-bar" role="group" aria-label="Filter projects by technology">
-              <button type="button" class="stack-btn active" data-stack-filter="all" aria-pressed="true">All Stacks</button>
+              <button type="button" class="stack-btn active" data-stack-filter="all" aria-pressed="true" data-i18n="projectsPage.allStacks">All Stacks</button>
               <button type="button" class="stack-btn" data-stack-filter="wordpress" aria-pressed="false">WordPress</button>
               <button type="button" class="stack-btn" data-stack-filter="ecommerce" aria-pressed="false">WooCommerce</button>
               <button type="button" class="stack-btn" data-stack-filter="custom-php" aria-pressed="false">Custom PHP / ACF</button>
@@ -115,7 +307,7 @@
 
             <div style="display: flex; align-items: center; gap: 14px;">
               <p class="meta-line tabular" id="filterResultsText" aria-live="polite">Showing 9 of 9 projects</p>
-              <button type="button" id="resetProjectFilters" class="btn-link" style="font-size: 0.85rem; background: none; border: none; cursor: pointer;" hidden>Reset filters</button>
+              <button type="button" id="resetProjectFilters" class="btn-link" style="font-size: 0.85rem; background: none; border: none; cursor: pointer;" data-i18n="projectsPage.reset" hidden>Reset filters</button>
             </div>
           </div>
         </div>
@@ -514,15 +706,15 @@
     <div class="wrap">
       <div class="cta-band-inner reveal">
         <div>
-          <p class="eyebrow" style="color: var(--accent-on-dark);">Start a Conversation</p>
-          <h2 class="section-title">Ready to build or upgrade your website?</h2>
-          <p class="section-lead" style="margin-top: 12px; color: var(--ink-on-dark-muted);">
+          <p class="eyebrow" style="color: var(--accent-on-dark);" data-i18n="cta.eyebrow">Start a Conversation</p>
+          <h2 class="section-title" data-i18n="cta.title">Ready to build or upgrade your website?</h2>
+          <p class="section-lead" style="margin-top: 12px; color: var(--ink-on-dark-muted);" data-i18n="cta.lead">
             Whether you need a custom WordPress build, an e-commerce storefront, front-end engineering, or workflow automation support, let’s discuss your requirements.
           </p>
         </div>
         <div class="cta-banner-actions">
-          <a href="/contact.html" class="btn-primary">Start a Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-          <a href="https://wa.me/2348035498494" target="_blank" rel="noopener noreferrer" class="btn-ghost-dark">Message on WhatsApp</a>
+          <a href="/contact.html" class="btn-primary"><span data-i18n="cta.primary">Start a Project</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a href="https://wa.me/2348035498494" target="_blank" rel="noopener noreferrer" class="btn-ghost-dark" data-i18n="cta.whatsapp">Message on WhatsApp</a>
         </div>
       </div>
     </div>
@@ -530,20 +722,72 @@
   </main>
 <footer class="site-footer">
     <div class="wrap">
-      <div class="footer-inner">
-        <div>
+      <div class="footer-grid">
+        <div class="footer-brand-col">
           <a href="/index.html" class="nav-logo">T. Okhiria</a>
-          <p class="footer-copy">© 2026 Temperate E. Okhiria · WordPress Designer &amp; Front-End Developer · Lagos, Nigeria</p>
+          <p class="footer-bio" data-i18n="footer.bio">
+            WordPress Designer &amp; Front-End Developer in Lagos engineering custom themes, WooCommerce storefronts, LMS academies, and AI-assisted web solutions.
+          </p>
+          <p class="footer-availability" data-i18n="footer.availability">Available for Projects &amp; Roles · WAT (UTC+1)</p>
         </div>
-        <div class="footer-links">
-          <a href="/about.html" class="footer-link">About</a>
-          <a href="/services.html" class="footer-link">Services</a>
-          <a href="/projects.html" class="footer-link">Projects</a>
-          <a href="/contact.html" class="footer-link">Contact</a>
-          <a href="https://github.com/TemTechnology" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
-          <a href="https://www.linkedin.com/in/temperate-okhiria-bb332926b/" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
-          <a href="https://wa.me/2348035498494" target="_blank" rel="noopener noreferrer" class="footer-link">WhatsApp</a>
+
+        <div class="footer-col">
+          <h3 class="footer-col-title" data-i18n="footer.colNav">Navigation</h3>
+          <ul class="footer-col-list">
+            <li><a href="/index.html" class="footer-link" data-i18n="nav.home">Home</a></li>
+            <li><a href="/about.html" class="footer-link" data-i18n="nav.about">About</a></li>
+            <li><a href="/services.html" class="footer-link" data-i18n="nav.services">Services</a></li>
+            <li><a href="/projects.html" class="footer-link" data-i18n="nav.projects">Projects</a></li>
+            <li><a href="/contact.html" class="footer-link" data-i18n="nav.contact">Contact</a></li>
+          </ul>
         </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col-title" data-i18n="footer.colServices">Core Services</h3>
+          <ul class="footer-col-list">
+            <li><a href="/services/business-websites.html" class="footer-link" data-i18n="srv.business-websites">Business Websites</a></li>
+            <li><a href="/services/custom-themes.html" class="footer-link" data-i18n="srv.custom-themes">Custom Themes &amp; PHP</a></li>
+            <li><a href="/services/elementor-pro.html" class="footer-link" data-i18n="srv.elementor-pro">Elementor Pro Design</a></li>
+            <li><a href="/services/ecommerce.html" class="footer-link" data-i18n="srv.ecommerce">E-Commerce &amp; WooCommerce</a></li>
+            <li><a href="/services/website-redesign.html" class="footer-link" data-i18n="srv.website-redesign">Redesign &amp; Customization</a></li>
+            <li><a href="/services/lms-academy.html" class="footer-link" data-i18n="srv.lms-academy">LMS &amp; Online Academies</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col-title" data-i18n="footer.colConnect">Direct Connect &amp; Preferences</h3>
+          <ul class="footer-col-list">
+            <li><a href="https://wa.me/2348035498494" target="_blank" rel="noopener noreferrer" class="footer-link">WhatsApp · +234 803 549 8494</a></li>
+            <li><a href="mailto:otemperate@gmail.com" class="footer-link">otemperate@gmail.com</a></li>
+            <li><a href="https://github.com/TemTechnology" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub · TemTechnology</a></li>
+            <li><a href="https://www.linkedin.com/in/temperate-okhiria-bb332926b/" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a></li>
+          </ul>
+
+          <div class="footer-prefs">
+            <div class="footer-pref-item">
+              <span class="footer-pref-label" data-i18n="footer.themeHeading">Theme</span>
+              <button type="button" class="theme-toggle-btn with-label" id="footerThemeToggle" aria-label="Switch to light mode" aria-pressed="false">
+          <span class="theme-toggle-icons" aria-hidden="true"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+          <span class="theme-toggle-text" data-theme-label>Dark</span>
+        </button>
+            </div>
+            <div class="footer-pref-item">
+              <span class="footer-pref-label" data-i18n="footer.langHeading">Language</span>
+              <div class="lang-switch" role="group" aria-label="Switch language" data-i18n-aria="lang.switchLabel">
+          <button type="button" class="lang-btn active" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="fr" aria-pressed="false">FR</button>
+        </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy" data-i18n="footer.copyright">© 2026 Temperate E. Okhiria · Built in Lagos, Nigeria</p>
+        <a href="#top" class="footer-back-top">
+          <span data-i18n="footer.backToTop">Back to top</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+        </a>
       </div>
     </div>
   </footer>
