@@ -39,7 +39,18 @@ html[data-theme="dark"] {
   --accent-soft: rgba(56, 189, 248, 0.12);
   --accent-on-dark: #38bdf8;
   --cyan: #06b6d4;
-  --hero-glow: rgba(56, 189, 248, 0.1);
+  --hero-glow: rgba(56, 189, 248, 0.16);
+
+  /* SaaS Technical Backdrops & Architectural Grids (Dark Mode) */
+  --saas-hero-art: url('/src/assets/images/saas_blueprint_mesh_1796395272696.jpg');
+  --saas-topology-art: url('/src/assets/images/saas_topology_grid_1796395274274.jpg');
+  --saas-mist-art: url('/src/assets/images/saas_topology_grid_1796395274274.jpg');
+  --saas-art-blend: screen;
+  --saas-hero-art-opacity: 0.44;
+  --saas-page-art-opacity: 0.34;
+  --saas-mist-art-opacity: 0.22;
+  --saas-grid-line: rgba(56, 189, 248, 0.055);
+  --saas-dot-color: rgba(148, 163, 184, 0.15);
 
   /* Filter & Interactive Controls */
   --filter-active-bg: #0071e3;
@@ -105,7 +116,18 @@ html[data-theme="light"] {
   --accent-soft: rgba(0, 113, 227, 0.09);
   --accent-on-dark: #38bdf8;
   --cyan: #06b6d4;
-  --hero-glow: rgba(0, 113, 227, 0.06);
+  --hero-glow: rgba(0, 113, 227, 0.09);
+
+  /* SaaS Technical Backdrops & Architectural Grids (Light Mode) */
+  --saas-hero-art: url('/src/assets/images/saas_light_architectural_1796395274385.jpg');
+  --saas-topology-art: url('/src/assets/images/saas_topology_grid_1796395274274.jpg');
+  --saas-mist-art: url('/src/assets/images/saas_light_architectural_1796395274385.jpg');
+  --saas-art-blend: multiply;
+  --saas-hero-art-opacity: 0.46;
+  --saas-page-art-opacity: 0.36;
+  --saas-mist-art-opacity: 0.3;
+  --saas-grid-line: rgba(0, 113, 227, 0.052);
+  --saas-dot-color: rgba(15, 23, 42, 0.095);
 
   --filter-active-bg: #0b1120;
   --filter-active-ink: #ffffff;
@@ -253,16 +275,88 @@ ul, ol {
 }
 
 .section-mist {
-  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 68% 58% at 86% 14%, rgba(56, 189, 248, 0.085), transparent 62%),
+    radial-gradient(ellipse 56% 52% at 14% 88%, rgba(0, 113, 227, 0.065), transparent 58%),
+    var(--bg);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
 
+.section-mist::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--saas-mist-art);
+  background-size: cover;
+  background-position: right center;
+  opacity: var(--saas-mist-art-opacity);
+  mix-blend-mode: var(--saas-art-blend);
+  -webkit-mask-image: radial-gradient(ellipse 78% 78% at 76% 48%, #000 12%, transparent 86%);
+  mask-image: radial-gradient(ellipse 78% 78% at 76% 48%, #000 12%, transparent 86%);
+}
+
+.section-mist::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(var(--saas-dot-color) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.28) 70%, transparent 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.28) 70%, transparent 100%);
+}
+
+.section-mist > .wrap {
+  position: relative;
+  z-index: 2;
+}
+
 .section-navy {
-  background: radial-gradient(circle at 75% 15%, rgba(0, 113, 227, 0.14), transparent 52%),
-              radial-gradient(circle at 18% 82%, rgba(6, 182, 212, 0.08), transparent 45%),
-              var(--navy);
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 70% 56% at 78% 12%, rgba(0, 113, 227, 0.2), transparent 58%),
+    radial-gradient(ellipse 60% 52% at 16% 84%, rgba(6, 182, 212, 0.12), transparent 52%),
+    linear-gradient(180deg, #030816 0%, var(--navy) 52%, #020611 100%);
   color: var(--ink-on-dark);
+  border-top: 1px solid rgba(56, 189, 248, 0.16);
+  border-bottom: 1px solid var(--navy-border);
+}
+
+.section-navy::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--saas-topology-art);
+  background-size: cover;
+  background-position: center;
+  opacity: 0.34;
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(ellipse 86% 80% at 54% 46%, #000 18%, rgba(0, 0, 0, 0.45) 58%, transparent 94%);
+  mask-image: radial-gradient(ellipse 86% 80% at 54% 46%, #000 18%, rgba(0, 0, 0, 0.45) 58%, transparent 94%);
+}
+
+.section-navy::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 82% at 50% 42%, #000 24%, transparent 92%);
+  mask-image: radial-gradient(ellipse 90% 82% at 50% 42%, #000 24%, transparent 92%);
+}
+
+.section-navy > .wrap {
+  position: relative;
+  z-index: 2;
 }
 
 .section-graphite {
@@ -1007,11 +1101,49 @@ a.meta-line:hover {
   color: var(--ink-on-dark-muted);
 }
 
-/* ── HERO SECTION (OPEN APPLE EDITORIAL + LAYERED INTERACTIVE DEMO) ── */
+/* ── HERO SECTION (OPEN APPLE EDITORIAL + SAAS TECHNICAL BLUEPRINT BACKDROP) ── */
 .hero-section {
+  position: relative;
+  overflow: hidden;
   padding-top: clamp(26px, 3.2vw, 46px);
   padding-bottom: 0;
-  background: radial-gradient(ellipse at 72% 28%, var(--hero-glow), transparent 55%), var(--surface);
+  background:
+    radial-gradient(ellipse 68% 60% at 74% 24%, var(--hero-glow), transparent 62%),
+    radial-gradient(ellipse 46% 42% at 14% 72%, rgba(6, 182, 212, 0.065), transparent 60%),
+    var(--surface);
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--saas-hero-art);
+  background-size: cover;
+  background-position: right center;
+  opacity: var(--saas-hero-art-opacity);
+  mix-blend-mode: var(--saas-art-blend);
+  -webkit-mask-image: radial-gradient(ellipse 84% 88% at 72% 44%, #000 18%, rgba(0, 0, 0, 0.42) 56%, transparent 90%);
+  mask-image: radial-gradient(ellipse 84% 88% at 72% 44%, #000 18%, rgba(0, 0, 0, 0.42) 56%, transparent 90%);
+}
+
+.hero-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--saas-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--saas-grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.36) 62%, transparent 96%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.36) 62%, transparent 96%);
+}
+
+.hero-section > .wrap,
+.hero-section > .hero-fact-strip {
+  position: relative;
+  z-index: 2;
 }
 
 .hero-split {
@@ -1357,12 +1489,15 @@ a.meta-line:hover {
   min-width: 0;
   max-width: 100%;
   border-radius: var(--radius-lg);
-  border: 1px solid var(--navy-border);
+  border: 1px solid rgba(56, 189, 248, 0.18);
   background:
+    radial-gradient(ellipse 80% 60% at 88% 8%, rgba(56, 189, 248, 0.08), transparent 60%),
     linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
     linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
-    var(--navy-elevated);
-  background-size: 36px 36px, 36px 36px, 100% 100%;
+    rgba(11, 19, 40, 0.86);
+  background-size: 100% 100%, 36px 36px, 36px 36px, 100% 100%;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   padding: clamp(18px, 2.5vw, 28px);
   overflow: hidden;
   display: flex;
@@ -1497,8 +1632,12 @@ a.meta-line:hover {
   min-width: 0;
   max-width: 100%;
   border-radius: var(--radius-lg);
-  border: 1px solid var(--navy-border);
-  background: rgba(12, 20, 41, 0.92);
+  border: 1px solid rgba(226, 232, 240, 0.16);
+  background:
+    radial-gradient(circle at 90% 10%, rgba(0, 113, 227, 0.12), transparent 55%),
+    rgba(12, 20, 41, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   padding: clamp(20px, 2.6vw, 28px);
   display: flex;
   flex-direction: column;
@@ -1927,12 +2066,49 @@ a.meta-line:hover {
   color: var(--ink-secondary);
 }
 
-/* ── INNER PAGE HERO & BREADCRUMBS ── */
+/* ── INNER PAGE HERO & BREADCRUMBS (WITH SAAS ARCHITECTURAL BACKDROP) ── */
 .page-hero {
+  position: relative;
+  overflow: hidden;
   padding-top: clamp(44px, 6vw, 76px);
   padding-bottom: clamp(36px, 5vw, 56px);
   border-bottom: 1px solid var(--border);
-  background: var(--bg);
+  background:
+    radial-gradient(ellipse 68% 66% at 82% 20%, var(--hero-glow), transparent 60%),
+    radial-gradient(ellipse 46% 52% at 10% 90%, rgba(6, 182, 212, 0.055), transparent 55%),
+    var(--bg);
+}
+
+.page-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--saas-hero-art);
+  background-size: cover;
+  background-position: right center;
+  opacity: var(--saas-page-art-opacity);
+  mix-blend-mode: var(--saas-art-blend);
+  -webkit-mask-image: radial-gradient(ellipse 80% 86% at 78% 45%, #000 14%, rgba(0, 0, 0, 0.36) 54%, transparent 88%);
+  mask-image: radial-gradient(ellipse 80% 86% at 78% 45%, #000 14%, rgba(0, 0, 0, 0.36) 54%, transparent 88%);
+}
+
+.page-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--saas-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--saas-grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.25) 75%, transparent 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.25) 75%, transparent 100%);
+}
+
+.page-hero > .wrap {
+  position: relative;
+  z-index: 2;
 }
 
 .breadcrumb {
@@ -2718,10 +2894,45 @@ a.meta-line:hover {
 
 /* ── CLOSING STAGE & MULTI-COLUMN STUDIO FOOTER ── */
 .cta-band {
-  background: radial-gradient(circle at 80% 25%, rgba(56, 189, 248, 0.12), transparent 50%), var(--navy);
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 68% 72% at 84% 24%, rgba(56, 189, 248, 0.18), transparent 58%),
+    radial-gradient(ellipse 52% 62% at 14% 88%, rgba(0, 113, 227, 0.14), transparent 54%),
+    linear-gradient(180deg, #040919 0%, var(--navy) 100%);
   color: var(--ink-on-dark);
   padding-block: clamp(56px, 7vw, 88px);
-  border-top: 1px solid var(--navy-border);
+  border-top: 1px solid rgba(56, 189, 248, 0.22);
+}
+
+.cta-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--saas-topology-art);
+  background-size: cover;
+  background-position: right center;
+  opacity: 0.36;
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(ellipse 76% 88% at 76% 50%, #000 18%, rgba(0, 0, 0, 0.4) 56%, transparent 92%);
+  mask-image: radial-gradient(ellipse 76% 88% at 76% 50%, #000 18%, rgba(0, 0, 0, 0.4) 56%, transparent 92%);
+}
+
+.cta-band::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.55), rgba(6, 182, 212, 0.45), transparent);
+}
+
+.cta-band > .wrap {
+  position: relative;
+  z-index: 2;
 }
 
 .cta-band-inner {
@@ -3052,6 +3263,21 @@ a.meta-line:hover {
 
   .browser-chrome-spacer {
     display: none;
+  }
+
+  .hero-section::before {
+    opacity: 0.24;
+    background-position: center bottom;
+  }
+
+  .page-hero::before {
+    opacity: 0.2;
+  }
+
+  .hero-section .btn-secondary {
+    background: var(--header-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
   }
 }
 

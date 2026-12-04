@@ -1,4 +1,6 @@
 import test from 'node:test';
+import fs from 'node:fs';
+import path from 'node:path';
 import assert from 'node:assert/strict';
 import {
   filterProjects,
@@ -112,6 +114,11 @@ test('portfolio data integrity: all service & capability project slugs resolve c
 
   assert.equal(SITE_META.email, 'otemperate@gmail.com');
   assert.equal(SITE_META.whatsappUrl, 'https://wa.me/2348035498494');
+
+  for (const assetPath of Object.values(SITE_META.generatedAssets)) {
+    const resolved = path.join(process.cwd(), assetPath.replace(/^\/+/, ''));
+    assert.ok(fs.existsSync(resolved), `Missing generated asset file: ${assetPath}`);
+  }
 });
 
 test('AI ecosystem & engagement journey integrity and selection helpers work cleanly', () => {

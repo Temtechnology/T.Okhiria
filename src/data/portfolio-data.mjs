@@ -22,7 +22,10 @@ export const SITE_META = {
     automationHub: '/src/assets/images/tech_automation_hub_3d_1796389563734.jpg',
     serviceArchitecture: '/src/assets/images/tech_web_architecture_3d_1796389563903.jpg',
     serviceCommerceLms: '/src/assets/images/service_commerce_lms_1796388093194.jpg',
-    craftProcess: '/src/assets/images/craft_process_3d_1796388094567.jpg'
+    craftProcess: '/src/assets/images/craft_process_3d_1796388094567.jpg',
+    saasBlueprintMesh: '/src/assets/images/saas_blueprint_mesh_1796395272696.jpg',
+    saasTopologyGrid: '/src/assets/images/saas_topology_grid_1796395274274.jpg',
+    saasLightArchitectural: '/src/assets/images/saas_light_architectural_1796395274385.jpg'
   }
 };
 
